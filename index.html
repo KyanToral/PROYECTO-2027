@@ -405,7 +405,7 @@ html[data-theme="navy"] .modal.wide .mbody td:first-child{background:rgba(17,37,
    <div style="margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn-dark" id="pcReset">↺ Restablecer valores</button><span id="pcInfo" style="font-size:11.5px;color:var(--muted)"></span></div></div>
 
   <div class="card glass" id="comparativo" style="scroll-margin-top:90px"><h3>Comparativo 18 g · 25 g · 20 g</h3><div class="sub" id="cmpSub"></div>
-   <div style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Utilidad = venta − costo de producción (precios y costos editables en "Precios y costos").<span id="cmpVerde"> La tarjeta verde es la de mayor utilidad.</span></div>
+   <div style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Utilidad = venta total − costo total (precios y costos editables en "Precios y costos").<span id="cmpVerde"> La tarjeta verde es la de mayor utilidad.</span></div>
    <button class="big" data-t="cmpBox">⤢ Ver en grande</button><div id="cmpBox"><div class="cmpCards" id="cmpCards"></div>
    <div id="cmpRec" style="margin-top:16px;font-size:13px;line-height:1.55"></div></div></div>
 
@@ -419,12 +419,12 @@ html[data-theme="navy"] .modal.wide .mbody td:first-child{background:rgba(17,37,
    <div class="wi-lg"><span><i style="background:rgba(125,119,111,.38);background:color-mix(in srgb,var(--muted) 40%,transparent)"></i>Actual (como está el index)</span><span><i style="background:var(--teal)"></i>Simulado</span><span><i style="background:var(--orange)"></i>Simulado con pérdida</span></div>
    <div id="wiNote" style="margin-top:14px;font-size:11.5px;color:var(--muted);line-height:1.5"></div></div></div>
 
-  <div class="card glass" id="ciclos"><h3>Resumen por ciclo</h3><div class="sub">Organismos = cosechados (podas + cosecha final) · Kg = podas + cosecha final, sin doble conteo · Utilidad = venta − costo de producción (alimento + otros costos por kg)</div>
+  <div class="card glass" id="ciclos"><h3>Resumen por ciclo</h3><div class="sub">Org. sembrados = larva que se ocupa (ha × 10,000 × densidad) · Org. cosechados = podas + cosecha final · Kg = podas + cosecha final, sin doble conteo · <b>Costo total</b> = alimento + larva + operación (nómina, energía, diésel…) · <b>Utilidad = venta total − costo total</b> · $/kg = total ÷ kg producidos (ponderado)</div>
   <button class="big" data-t="tbl">⤢ Ver en grande</button><div class="tw" id="tbl"></div></div>
 
   <div id="graficas" style="scroll-margin-top:90px"></div>
   <div class="g32">
-    <div class="card glass"><h3>Venta, costo de producción y utilidad por ciclo</h3><div class="sub">Millones de pesos · costo de producción = alimento + otros costos por kg</div><button class="big" data-c="c1">⤢ Ver en grande</button><div class="cw"><canvas id="c1"></canvas></div></div>
+    <div class="card glass"><h3>Venta total, costo total y utilidad por ciclo</h3><div class="sub">Millones de pesos · costo total = alimento + larva + operación</div><button class="big" data-c="c1">⤢ Ver en grande</button><div class="cw"><canvas id="c1"></canvas></div></div>
     <div class="card glass"><h3>Venta por escenario</h3><div class="sub">Participación en la venta del filtro</div><button class="big" data-c="c8">⤢ Ver en grande</button>
       <div class="dw"><canvas id="c8"></canvas><div class="dc"><small>Venta total</small><b id="dTot"></b><small>año 2027</small></div></div><div class="dl" id="dList"></div></div>
   </div>
@@ -433,7 +433,7 @@ html[data-theme="navy"] .modal.wide .mbody td:first-child{background:rgba(17,37,
     <div class="card glass"><h3>Peso por semana (g)</h3><div class="sub">La pendiente baja en nov–dic por la temperatura</div><button class="big" data-c="c4">⤢ Ver en grande</button><div class="cw"><canvas id="c4"></canvas></div></div>
   </div>
   <div class="grid2">
-    <div class="card glass"><h3>Utilidad por hectárea</h3><div class="sub">Año completo, $/ha · venta − costo de producción</div><button class="big" data-c="c2">⤢ Ver en grande</button><div class="cw"><canvas id="c2"></canvas></div></div>
+    <div class="card glass"><h3>Utilidad por hectárea</h3><div class="sub">Año completo, $/ha · venta total − costo total</div><button class="big" data-c="c2">⤢ Ver en grande</button><div class="cw"><canvas id="c2"></canvas></div></div>
     <div class="card glass"><h3>Consumo de alimento por mes</h3><div class="sub">Toneladas, para planear compras</div><button class="big" data-c="c5">⤢ Ver en grande</button><div class="cw"><canvas id="c5"></canvas></div></div>
   </div>
   <div class="card glass"><h3>Ventas vs costo de producción por mes</h3><div class="sub">Millones de pesos · costo = alimento del mes + larva y resto de las precosechas/cosechas del mes (costo real de cada evento) · la línea es la utilidad acumulada</div><button class="big" data-c="c6">⤢ Ver en grande</button><div class="cw"><canvas id="c6"></canvas></div></div>
@@ -525,6 +525,7 @@ let fT='all', fS='all';
 const $=id=>document.getElementById(id);
 const NFC={};const fmt=(n,d=0)=>(NFC[d]||(NFC[d]=new Intl.NumberFormat('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d}))).format(n);
 const mon=n=>(n<0?'−$':'$')+fmt(Math.abs(n));
+const mon2=n=>(n<0?'−$':'$')+fmt(Math.abs(n),2);
 const monM=n=>(n<0?'−$':'$')+fmt(Math.abs(n)/1e6,1)+' M';
 const fd=s=>{const d=new Date(s+'T12:00:00');return String(d.getDate()).padStart(2,'0')+'-'+MES[d.getMonth()]+'-'+String(d.getFullYear()).slice(2);};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -575,9 +576,9 @@ function kpis(L){
   const nE=[...new Set(L.map(c=>c.esc))].length, multi=L.some(c=>L.some(d=>d.sis===c.sis&&d.talla!==c.talla));
   const nota=multi?` · suma de ${nE} escenarios alternativos`:'', prom=multi?'promedio de los escenarios':'año completo';
   const K=[
-    ['Utilidad (venta − costo de producción)',monM(g),`<span class="chg">${fmt(g/v*100,1)}%</span> de la venta${nota}`,'$',g>=0?'feat':'feat neg'],
-    ['Venta',monM(v),`Precio prom. $${fmt(v/kg,2)}/kg`,'⬈'],
-    ['Costo de producción',monM(co),`<span class="chg b">$${fmt(co/kg,2)}/kg</span> · alimento ${monM(ca)} (${fmt(ca/co*100,0)}%)`,'▾'],
+    ['Utilidad (venta total − costo total)',monM(g),`<span class="chg">${fmt(g/v*100,1)}%</span> de la venta${nota}`,'$',g>=0?'feat':'feat neg'],
+    ['Venta total',monM(v),`Precio de venta $${fmt(v/kg,2)}/kg`,'⬈'],
+    ['Costo total de producción',monM(co),`<span class="chg b">$${fmt(co/kg,2)}/kg</span> · alimento ${monM(ca)} (${fmt(ca/co*100,0)}%)`,'▾'],
     ['Utilidad por ha',mon(g/ha),multi?prom:`año completo · ${fmt(ha)} ha`,'◎'],
     ['Producción',fmt(kg/1000,0)+' t',`${fmt(kg/ha,0)} kg/ha/año${multi?' (promedio)':''}`,'▣'],
     ['Alimento',fmt(al/1000,0)+' t',`<span class="chg ${+(al/kg).toFixed(2)<=+(L.reduce((a,c)=>a+META[c.esc]*c.kg,0)/kg).toFixed(2)?'g':'w'}">FCA ${fmt(al/kg,2)}</span> · meta ${fmt(L.reduce((a,c)=>a+META[c.esc]*c.kg,0)/kg,2)}`,'◍'],
@@ -588,20 +589,24 @@ function kpis(L){
 
 const PM='',KHA='<span class="pm">kg/ha/año</span>';
 function tables(L){
-  const H=['Tipo ciclo','Sist.','Densidad org/m²','Fecha siembra','Fecha cosecha','Sem','Días cultivo','No. organismos','Peso g','Increm. sem. g','% sobrev.','Org/m²','Biomasa kg','Biomasa kg/ha','Alimento kg','FCA','Costo alimento','Costo producción','Venta','Precio prom. $/kg','Utilidad','Utilidad $/ha'];
+  const H=['Tipo ciclo','Sist.','Densidad (org/m²)','Fecha siembra','Fecha cosecha','Semanas','Días cultivo','Org. sembrados (larva)','Org. cosechados','Peso (g)','Increm. sem. (g)','Sobrev. (%)','Org/m² cosechados','Biomasa (kg)','Biomasa (kg/ha)','Alimento (kg)','FCA','Costo alimento ($)','Costo total ($)','Costo total por kg ($/kg)','Venta total ($)','Precio de venta por kg ($/kg)','Utilidad ($)','Utilidad por kg ($/kg)','Utilidad por ha ($/ha)'];
   let h='<table class="ctr"><thead><tr>'+H.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';
   [...new Set(L.map(c=>c.esc))].forEach(e=>{
     const G=L.filter(c=>c.esc===e);
-    h+=`<tr class="grp"><td colspan="21"><span class="dot" style="background:${escCol(e)}"></span>${e} · ${SNAME[e]} · ${G[0].ha} ha</td></tr>`;
+    h+=`<tr class="grp"><td colspan="25"><span class="dot" style="background:${escCol(e)}"></span>${e} · ${SNAME[e]} · ${G[0].ha} ha</td></tr>`;
     G.forEach(c=>{const m=META[c.esc],cl=+c.fca.toFixed(2)>m?'b':(c.fca<m-0.1?'w':'g');
-      h+=`<tr><td class="l">${c.name}</td><td class="l"><span class="tag t-${c.sis}">${c.sis==='semi'?'Semi':'Tec'}</span></td><td>${c.dens}</td><td>${fd(c.fs)}</td><td>${fd(c.fc)}</td><td>${c.nsem}</td><td>${c.dc}</td><td>${fmt(c.cos)}</td><td>${fmt(c.pf,2)}</td><td>${fmt(c.inc,2)}</td><td>${fmt(c.sob*100,1)}</td><td>${fmt(c.orgm2,2)}</td><td>${fmt(c.kg)}</td><td>${fmt(c.kgha)}</td><td>${fmt(c.al)}</td><td><span class="tag ${cl}">${fmt(c.fca,2)}</span></td><td>${mon(c.calim)}</td><td>${mon(c.costo)}</td><td>${mon(c.venta)}</td><td>${fmt(c.pprom,2)}</td><td><b class="${c.gan<0?'neg':''}">${mon(c.gan)}</b></td><td>${mon(c.gan/c.ha)}</td></tr>`;});
+      h+=`<tr><td class="l">${c.name}</td><td class="l"><span class="tag t-${c.sis}">${c.sis==='semi'?'Semi':'Tec'}</span></td><td>${c.dens}</td><td>${fd(c.fs)}</td><td>${fd(c.fc)}</td><td>${c.nsem}</td><td>${c.dc}</td><td><b>${fmt(c.sem)}</b></td><td>${fmt(c.cos)}</td><td>${fmt(c.pf,2)}</td><td>${fmt(c.inc,2)}</td><td>${fmt(c.sob*100,1)}</td><td>${fmt(c.orgm2,2)}</td><td>${fmt(c.kg)}</td><td>${fmt(c.kgha)}</td><td>${fmt(c.al)}</td><td><span class="tag ${cl}">${fmt(c.fca,2)}</span></td><td>${mon(c.calim)}</td><td>${mon(c.costo)}</td><td><b>$${fmt(c.costo/c.kg,2)}</b></td><td>${mon(c.venta)}</td><td>$${fmt(c.pprom,2)}</td><td><b class="${c.gan<0?'neg':''}">${mon(c.gan)}</b></td><td class="${c.gan<0?'neg':''}">${mon2(c.gan/c.kg)}</td><td>${mon(c.gan/c.ha)}</td></tr>`;});
     const s=k=>G.reduce((a,c)=>a+c[k],0),av=k=>s(k)/G.length;
-    h+=`<tr class="sub"><td class="l" colspan="6">Total ${e} (año)</td><td title="Promedio">${fmt(av('dc'))}${PM}</td><td>${fmt(s('cos'))}</td><td title="Promedio">${fmt(av('pf'),2)}${PM}</td><td title="Promedio">${fmt(av('inc'),2)}${PM}</td><td>${fmt(s('cos')/s('sem')*100,1)}</td><td></td><td>${fmt(s('kg'))}</td><td>${fmt(s('kg')/G[0].ha)}${KHA}</td><td>${fmt(s('al'))}</td><td>${fmt(s('al')/s('kg'),2)}</td><td>${mon(s('calim'))}</td><td>${mon(s('costo'))}</td><td>${mon(s('venta'))}</td><td>${fmt(s('venta')/s('kg'),2)}</td><td>${mon(s('gan'))}</td><td>${mon(s('gan')/G[0].ha)}</td></tr>`;
+    h+=`<tr class="sub"><td class="l" colspan="6">Total ${e} (año)</td><td title="Promedio">${fmt(av('dc'))}${PM}</td><td><b>${fmt(s('sem'))}</b></td><td>${fmt(s('cos'))}</td><td title="Promedio">${fmt(av('pf'),2)}${PM}</td><td title="Promedio">${fmt(av('inc'),2)}${PM}</td><td>${fmt(s('cos')/s('sem')*100,1)}</td><td></td><td>${fmt(s('kg'))}</td><td>${fmt(s('kg')/G[0].ha)}${KHA}</td><td>${fmt(s('al'))}</td><td>${fmt(s('al')/s('kg'),2)}</td><td>${mon(s('calim'))}</td><td>${mon(s('costo'))}</td><td title="Costo total ÷ kg totales"><b>$${fmt(s('costo')/s('kg'),2)}</b></td><td>${mon(s('venta'))}</td><td title="Venta total ÷ kg totales">$${fmt(s('venta')/s('kg'),2)}</td><td>${mon(s('gan'))}</td><td>${mon2(s('gan')/s('kg'))}</td><td>${mon(s('gan')/G[0].ha)}</td></tr>`;
   });
-  const s=k=>L.reduce((a,c)=>a+c[k],0),av=k=>s(k)/L.length,HA=[...new Set(L.map(c=>c.esc))].reduce((a,e)=>a+L.find(c=>c.esc===e).ha,0);
-  h+=`<tr class="tot"><td class="l" colspan="6">TOTAL FILTRO</td><td title="Promedio">${fmt(av('dc'))}${PM}</td><td>${fmt(s('cos'))}</td><td title="Promedio">${fmt(av('pf'),2)}${PM}</td><td title="Promedio">${fmt(av('inc'),2)}${PM}</td><td>${fmt(s('cos')/s('sem')*100,1)}</td><td></td><td>${fmt(s('kg'))}</td><td title="Biomasa total ÷ ${fmt(HA)} ha">${fmt(s('kg')/HA)}${KHA}</td><td>${fmt(s('al'))}</td><td>${fmt(s('al')/s('kg'),2)}</td><td>${mon(s('calim'))}</td><td>${mon(s('costo'))}</td><td>${mon(s('venta'))}</td><td>${fmt(s('venta')/s('kg'),2)}</td><td>${mon(s('gan'))}</td><td></td></tr></tbody></table>`;
+  const tallas=[...new Set(L.map(c=>c.talla))];
+  const totG=(L,lb)=>{const s=k=>L.reduce((a,c)=>a+c[k],0),av=k=>s(k)/L.length,HA=[...new Set(L.map(c=>c.esc))].reduce((a,e)=>a+L.find(c=>c.esc===e).ha,0);
+  h+=`<tr class="tot"><td class="l" colspan="6">${lb}</td><td title="Promedio">${fmt(av('dc'))}${PM}</td><td><b>${fmt(s('sem'))}</b></td><td>${fmt(s('cos'))}</td><td title="Promedio">${fmt(av('pf'),2)}${PM}</td><td title="Promedio">${fmt(av('inc'),2)}${PM}</td><td>${fmt(s('cos')/s('sem')*100,1)}</td><td></td><td>${fmt(s('kg'))}</td><td title="Biomasa total ÷ ${fmt(HA)} ha">${fmt(s('kg')/HA)}${KHA}</td><td>${fmt(s('al'))}</td><td>${fmt(s('al')/s('kg'),2)}</td><td>${mon(s('calim'))}</td><td>${mon(s('costo'))}</td><td title="Costo total ÷ kg totales"><b>$${fmt(s('costo')/s('kg'),2)}</b></td><td>${mon(s('venta'))}</td><td title="Venta total ÷ kg totales">$${fmt(s('venta')/s('kg'),2)}</td><td>${mon(s('gan'))}</td><td>${mon2(s('gan')/s('kg'))}</td><td title="Utilidad ÷ ${fmt(HA)} ha">${mon(s('gan')/HA)}</td></tr>`;};
+  tallas.forEach(t=>{const G=L.filter(c=>c.talla==t),sis=[...new Set(G.map(c=>c.sis))],nc=Math.max(...sis.map(x=>G.filter(c=>c.sis===x).length));
+    totG(G,`TOTAL ${t} g × ${nc} · ${sis.length>1?'granja completa (500 ha + 100 ha)':(sis[0]==='semi'?'500 ha':'100 ha')}`);});
+  h+='</tbody></table>'+(tallas.length>1?'<div style="font-size:11.5px;color:var(--muted);margin-top:8px">Cada renglón negro es el costo total de una opción. Las tallas son alternativas: no se suman entre sí.</div>':'');
   $('tbl').innerHTML=h;
-  let v='<table class="ctr"><thead><tr>'+['Ciclo','Evento','Fecha','Peso g','Precio $/kg','Biomasa (kg)','Biomasa (kg/ha)','Organismos','Venta','Costo real $/kg','Utilidad'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';
+  let v='<table class="ctr"><thead><tr>'+['Ciclo','Evento','Fecha','Peso g','Precio $/kg','Biomasa (kg)','Biomasa (kg/ha)','Organismos','Venta ($)','Costo total por kg ($/kg)','Utilidad ($)'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';
   L.forEach(c=>{c.ev.forEach((e,i)=>{const st=e.t==='Cosecha final'?'<span class="tag g">● Cosecha final</span>':`<span class="tag w">● ${e.t}</span>`;
     v+=`<tr><td class="l">${i===0?`<span class="dot" style="background:${escCol(c.esc)}"></span>${c.name}`:''}</td><td class="l">${st}</td><td>${fd(e.f)}</td><td>${fmt(e.p,2)}</td><td><b>$${e.pr}</b></td><td>${fmt(e.kg)}</td><td>${fmt(e.kg/c.ha)}</td><td>${fmt(e.org)}</td><td>${mon(e.v)}</td><td title="Alimento $${fmt(e.ca/e.kg,2)} · larva $${fmt(e.cl/e.kg,2)} · resto $${fmt(e.cr/e.kg,2)} por kg">$${fmt(e.co/e.kg,2)}</td><td><b class="${e.u<0?'neg':''}">${mon(e.u)}</b></td></tr>`;});});
   const tk=L.reduce((a,c)=>a+c.kg,0), tv=L.reduce((a,c)=>a+c.venta,0), tha=[...new Set(L.map(c=>c.esc))].reduce((a,e)=>a+L.find(c=>c.esc===e).ha,0);
@@ -719,7 +724,7 @@ const TT={
    return {title:`${c.esc} C${c.cic} · ${c.name}`,right:`${c.sis==='semi'?'Semi':'Tec'} · ${fd(c.fs)} a ${fd(c.fc)}`,cols:['Concepto','Importe','%','$/kg'],
    rows:[r('al','Alimento'),r('lv','Larva'),r('rs','Resto (fijo y operativo)')],total:{n:'Costo de producción',v:[monM(p.tot),'100%','$'+fmt(p.tot/c.kg,2)]}};},
  c1:(i)=>{const c=CTX.c1.L[i];return {title:`${c.esc} C${c.cic} · ${c.name}`,right:'Detalle del ciclo',cols:['Concepto','Importe','%','$/kg'],
-   rows:[{c:C_V(),n:'Venta',v:[M2(c.venta),'100%','$'+fmt(c.venta/c.kg,2)]},{c:C_C,n:'Costo alimento',v:[M2(c.calim),fmt(c.calim/c.venta*100,1)+'%','$'+fmt(c.calim/c.kg,2)]},{c:'#B9A48C',n:'Otros costos',v:[M2(c.otros),fmt(c.otros/c.venta*100,1)+'%','$'+fmt(c.otros/c.kg,2)]},{c:'#8E3B2A',n:'Costo de producción',v:[M2(c.costo),fmt(c.costo/c.venta*100,1)+'%','$'+fmt(c.costo/c.kg,2)]},{c:C_G(),n:'Utilidad',v:[M2(c.gan),fmt(c.gan/c.venta*100,1)+'%','$'+fmt(c.gan/c.kg,2)]}],
+   rows:[{c:C_V(),n:'Venta',v:[M2(c.venta),'100%','$'+fmt(c.venta/c.kg,2)]},{c:C_C,n:'Costo alimento',v:[M2(c.calim),fmt(c.calim/c.venta*100,1)+'%','$'+fmt(c.calim/c.kg,2)]},{c:'#B9A48C',n:'Otros costos',v:[M2(c.otros),fmt(c.otros/c.venta*100,1)+'%','$'+fmt(c.otros/c.kg,2)]},{c:'#8E3B2A',n:'Costo total',v:[M2(c.costo),fmt(c.costo/c.venta*100,1)+'%','$'+fmt(c.costo/c.kg,2)]},{c:C_G(),n:'Utilidad',v:[M2(c.gan),fmt(c.gan/c.venta*100,1)+'%','$'+fmt(c.gan/c.kg,2)]}],
    total:{n:'Producción',v:[fmt(c.kg)+' kg',fmt(c.kgha)+' kg/ha','FCA '+fmt(c.fca,2)]}};},
  c8:(i)=>{const E=CTX.c8.E,tot=CTX.c8.tot,kg=E.reduce((a,o)=>a+o.kg,0);return {title:'Venta por escenario',right:'Detalle por escenario',cols:['Escenario','Importe','%','$/kg','Utilidad'],
    rows:E.map((o,j)=>({c:escCol(o.esc),n:`${o.esc} · ${SNAME[o.esc]}`,hl:j===i,v:[M2(o.venta),fmt(o.venta/tot*100,1)+'%','$'+fmt(o.venta/o.kg,2),M2(o.gan)]})),
@@ -733,7 +738,7 @@ const TT={
    rows:X.esc.map((e,j)=>({c:escCol(e),n:`${e} · ${SNAME[e]}`,v:[fmt(vals[j]/1000,1)+' t',fmt(vals[j]/tot*100,1)+'%',M2(vals[j]*PA())]})).filter((r,j)=>vals[j]>0),
    total:{n:'General',v:[fmt(tot/1000,1)+' t','100%',M2(tot*PA())]}};},
  c6:(i)=>{const X=CTX.c6;return {title:`Mes · ${MES[X.months[i]]}-27`,right:'Ventas vs costo',cols:['Concepto','Importe'],
-   rows:[{c:C_V(),n:'Ventas',v:['$'+fmt(X.vm[i],2)+' M']},{c:C_C,n:'Costo de producción',v:['$'+fmt(X.cm[i],2)+' M']},{c:'#999',n:'· alimento',v:['$'+fmt(X.fm[i],2)+' M']},{c:'#999',n:'· larva y resto (eventos del mes)',v:['$'+fmt(X.om[i],2)+' M']},{c:C_G(),n:'Utilidad acumulada',v:[(X.acc[i]<0?'−$':'$')+fmt(Math.abs(X.acc[i]),2)+' M']}],
+   rows:[{c:C_V(),n:'Ventas',v:['$'+fmt(X.vm[i],2)+' M']},{c:C_C,n:'Costo total',v:['$'+fmt(X.cm[i],2)+' M']},{c:'#999',n:'· alimento',v:['$'+fmt(X.fm[i],2)+' M']},{c:'#999',n:'· larva y resto (eventos del mes)',v:['$'+fmt(X.om[i],2)+' M']},{c:C_G(),n:'Utilidad acumulada',v:[(X.acc[i]<0?'−$':'$')+fmt(Math.abs(X.acc[i]),2)+' M']}],
    total:{n:'Resultado del mes',v:[((X.vm[i]-X.cm[i])<0?'−$':'$')+fmt(Math.abs(X.vm[i]-X.cm[i]),2)+' M']}};},
  c9:(i)=>{const w=T27W[i];if(!w)return null;const L=CTX.c9.L;
    let rows=[{c:C_V(),n:'2027 esperado',v:[fmt(w.t,1)+' °C'],hl:true},{c:isNavy()?'#F48B94':'#C0392B',n:`Año más caliente (${YMAX[new Date(w.f+'T00:00:00Z').getUTCMonth()]})`,v:[fmt(w.hi,1)+' °C']},{c:isNavy()?'#7CC0EC':'#3B7BE0',n:`Año más frío (${YMIN[new Date(w.f+'T00:00:00Z').getUTCMonth()]})`,v:[fmt(w.lo,1)+' °C']},{c:TV==='26'?'#E8603C':(isNavy()?'#8FA9C2':'#9A948C'),n:'2026 real',v:[w.t26!=null?fmt(w.t26,1)+' °C':'—']}];
@@ -802,7 +807,7 @@ function charts(L){
   const fm=months.map(m=>L.reduce((a,c)=>a+mf(c,m),0)*PA()/1e6),om=months.map(m=>L.reduce((a,c)=>a+c.ev.filter(e=>new Date(e.f+'T12:00:00').getMonth()===m).reduce((x,e)=>x+e.cl+e.cr,0),0)/1e6),cm=fm.map((v,i)=>v+om[i]);CTX.c6={months,vm,cm,fm,om,acc:vm.map((v,i)=>vm.slice(0,i+1).reduce((a,b)=>a+b,0)-cm.slice(0,i+1).reduce((a,b)=>a+b,0))};
   FNS.c6=o=>{o.scales.y.beginAtZero=false;o.scales.y.ticks.callback=v=>(v<0?'−$':'$')+fmt(Math.abs(v))+' M';o.plugins.tooltip.callbacks={label:x=>`${x.dataset.label}: $${fmt(x.raw,2)} M`};};
   drawC11(L);
-  draw('c6',base('bar',{labels:months.map(m=>MES[m]+'-27'),datasets:[{label:'Ventas',data:vm,backgroundColor:C_V(),borderRadius:8,order:2},{label:'Costo de producción',data:cm,backgroundColor:C_C,borderRadius:8,order:3},{type:'line',order:0,label:'Utilidad acumulada',data:vm.map((v,i)=>vm.slice(0,i+1).reduce((a,b)=>a+b,0)-cm.slice(0,i+1).reduce((a,b)=>a+b,0)),borderColor:C_G(),backgroundColor:C_G(),borderWidth:3,tension:.35,pointRadius:3}]}));
+  draw('c6',base('bar',{labels:months.map(m=>MES[m]+'-27'),datasets:[{label:'Ventas',data:vm,backgroundColor:C_V(),borderRadius:8,order:2},{label:'Costo total',data:cm,backgroundColor:C_C,borderRadius:8,order:3},{type:'line',order:0,label:'Utilidad acumulada',data:vm.map((v,i)=>vm.slice(0,i+1).reduce((a,b)=>a+b,0)-cm.slice(0,i+1).reduce((a,b)=>a+b,0)),borderColor:C_G(),backgroundColor:C_G(),borderWidth:3,tension:.35,pointRadius:3}]}));
   FNS.c7=o=>{o.plugins.legend.display=false;o.scales.y.beginAtZero=false;o.scales.y.min=0.8;};
   draw('c7',base('bar',{labels:MG.map(m=>m[0].slice(0,3)),datasets:[{label:'g/sem',data:MG.map(m=>+m[1].toFixed(2)),backgroundColor:MG.map(m=>m[1]>=1.38?C_G():(m[1]<=1.2?'#E8603C':(isNavy()?'#7CC0EC':'#3B7BE0'))),borderRadius:10,borderSkipped:false}]}));
   tempCharts(L);
@@ -872,11 +877,10 @@ function cmpTab(){
   // ---- tarjetas
   const cards=O.map((o,i)=>{const win=i===0&&!one,ref=o.cs.filter(c=>c.sis===sys[0]).sort((a,b)=>a.cic-b.cic);
     const dl=one?'':win?O.slice(1).map(x=>`+${monM(o.gns-x.gns).replace('−','')} vs ${x.t} g`).join(' · '):`−${monM(best0.gns-o.gns).replace('−','')} vs ${best0.t} g`;
-    const li=[['Venta',monM(o.venta)],['Precio promedio de venta','$'+fmt(o.venta/o.kg,2)+'/kg'],['Producción'+(two?' · kg/ha/año semi · tec':' · kg/ha/año'),fTn(o.kg)+(two?` · ${fmt(o.semi.kg/o.semi.ha)} · ${fmt(o.tec.kg/o.tec.ha)}`:` · ${fmt(o.kg/o.ha)}`)],
+    const li=[['Venta total',monM(o.venta)+` · $${fmt(o.venta/o.kg,2)}/kg`],['Costo total',monM(o.costo)+` · $${fmt(o.costo/o.kg,2)}/kg`],['Utilidad (venta total − costo total)',monM(o.gan)+` · ${(o.gan<0?'−$':'$')+fmt(Math.abs(o.gan/o.kg),2)}/kg`],['Producción'+(two?' · kg/ha/año semi · tec':' · kg/ha/año'),fTn(o.kg)+(two?` · ${fmt(o.semi.kg/o.semi.ha)} · ${fmt(o.tec.kg/o.tec.ha)}`:` · ${fmt(o.kg/o.ha)}`)],
       ['Biomasa kg/ha por ciclo'+(two?' semi · tec':''),two?`${fmt(o.semi.kg/o.semi.ha/o.semi.nc)} · ${fmt(o.tec.kg/o.tec.ha/o.tec.nc)}`:fmt(o.kg/o.ha/(o.semi||o.tec).nc)],
       ['Utilidad/ha'+(two?' semi · tec':''),two?`${mon(o.semi.gan/o.semi.ha)} · ${mon(o.tec.gan/o.tec.ha)}`:mon(o.gan/o.ha)],
-      ['Margen de utilidad',P(o.gan/o.venta)],['Utilidad por kg producido',(o.gan<0?'−$':'$')+fmt(Math.abs(o.gan/o.kg),2)+'/kg'],
-      ['Costo de producción',monM(o.costo)+` · $${fmt(o.costo/o.kg,2)}/kg`],
+      ['Margen de utilidad',P(o.gan/o.venta)],
       ['Alimento',fTn(o.al)+` · ${monM(o.calim)}`],['FCA'+(two?' semi · tec':''),two?`${fmt(o.semi.fca,2)} · ${fmt(o.tec.fca,2)}`:fmt(o.al/o.kg,2)],
       ['Sobrevivencia'+(two?' semi · tec':''),two?`${P(o.semi.sob)} · ${P(o.tec.sob)}`:P(o.cos/o.sem)],
       ['Ciclos · días de cultivo',`${o.nc} · ${o.dias} días`+(two?' (semi)':'')],
@@ -884,13 +888,13 @@ function cmpTab(){
     const rk=o.ffc===0?`<div class="rk ok">Sin riesgo de frío: cierra ${fd(o.fin)}</div>`:`<div class="rk">Riesgo: último ciclo cierra ${fd(o.fin)} · ${o.ff} sem fría${o.ff===1?'':'s'} (${o.ffc} si el año viene frío)</div>`;
     return `<div class="cc${win?' win':''}">${one?'':`<div class="bdg">${win?(o.gns>=0?'★ RECOMENDADO':'★ MENOR PÉRDIDA'):(i+1)+'° LUGAR'}</div>`}<div class="nm">${o.n.replace('×','×')} ciclos</div>
       <div class="ds">Siembras ${ref.map(c=>fd(c.fs).slice(0,6)).join(' · ')}</div>
-      <div class="bg">${monM(o.gns)}</div><div class="bl">utilidad (venta − costo de producción) · ${fmt(o.gns/o.venta*100,1)}% de la venta</div>
+      <div class="bg">${monM(o.gns)}</div><div class="bl">utilidad (venta total − costo total) · ${fmt(o.gns/o.venta*100,1)}% de la venta</div>
       ${dl?`<div class="dl">${dl}</div>`:''}<ul>${li.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul>${rk}</div>`;}).join('');
   $('cmpCards').innerHTML=cards;$('cmpCards').style.gridTemplateColumns=one?'minmax(0,560px)':'';$('cmpVerde').style.display=one?'none':'';
   $('cmpSub').textContent=(two?'Granja completa: 500 ha semi + 100 ha tecnificado':(fS==='semi'?'Semitecnificado 500 ha':'Tecnificado 100 ha'))+` · alimento a $${fmt(PA(),2)}/kg`+(one?` · filtro: solo ${O[0].n} (quita el filtro de talla para comparar los 3)`:' · ordenado de mayor a menor utilidad');
   const b=O[0],c=O[1],d=O[2],P2=[];
   if(!one)P2.push(`<b>${b.n}</b> deja ${b.gns>=0?'la mayor utilidad':'la menor pérdida'}: ${monM(b.gns)}, ${monM(b.gns-c.gns).replace('−','')} más que ${c.n} y ${monM(b.gns-d.gns).replace('−','')} más que ${d.n}.`);
-  O.forEach(o=>{const pv=o.venta/o.kg,ck=o.costo/o.kg;P2.push(`${o.n}: vende a <b>$${fmt(pv,2)}/kg</b> promedio y producir cuesta <b>$${fmt(ck,2)}/kg</b> → ${pv>=ck?'gana':'pierde'} $${fmt(Math.abs(pv-ck),2)} por kg.`);});
+  O.forEach(o=>{const pv=o.venta/o.kg,ck=o.costo/o.kg;P2.push(`${o.n}: vende a <b>$${fmt(pv,2)}/kg</b> y su costo total es <b>$${fmt(ck,2)}/kg</b> → ${pv>=ck?'gana':'pierde'} $${fmt(Math.abs(pv-ck),2)} por kg.`);});
   if(one){const o=O[0];P2.push(o.ffc===0?`Sin riesgo de frío: cosecha el ${fd(o.fin)} y no entra al frío ni en un año frío.`:`Riesgo de frío: el último ciclo cierra el ${fd(o.fin)} · ${o.ff} sem fría${o.ff===1?'':'s'} (${o.ffc} si el año viene frío).`);P2.push('Quita el filtro de talla para comparar contra las otras dos opciones.');}
   const safe=O.find(o=>o.ffc===0);if(safe&&!one)P2.push(`${safe.n} es el más seguro por temperatura: cosecha el ${fd(safe.fin)} y no entra al frío ni en un año frío.`);
   $('cmpRec').innerHTML=P2.map(p=>`<div style="display:flex;gap:8px"><span>•</span><span>${p}</span></div>`).join('');
@@ -1046,8 +1050,8 @@ $('mc').onclick=closeM;$('modal').onclick=e=>{if(e.target.id==='modal')closeM();
 $('pAlim').oninput=render;
 $('toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 // CSV
-$('csv').onclick=()=>{const L=sel();const H=['Escenario','Tipo ciclo','Sistema','Densidad org/m2','Fecha siembra','Fecha cosecha','Semanas','Dias cultivo','Organismos cosechados','Peso g','Increm sem g','% sobrev','Org/m2','Biomasa kg','Biomasa kg/ha','Alimento kg','FCA','Costo alimento $','Costo produccion $','Venta $','Precio prom $/kg','Utilidad $','Utilidad $/ha'];
-  const rows=L.map(c=>[c.esc,c.name,c.sis,c.dens,c.fs,c.fc,c.nsem,c.dc,Math.round(c.cos),c.pf,c.inc.toFixed(2),(c.sob*100).toFixed(1),c.orgm2.toFixed(2),Math.round(c.kg),Math.round(c.kgha),Math.round(c.al),c.fca.toFixed(2),Math.round(c.calim),Math.round(c.costo),Math.round(c.venta),c.pprom.toFixed(2),Math.round(c.gan),Math.round(c.gan/c.ha)]);
+$('csv').onclick=()=>{const L=sel();const H=['Escenario','Tipo ciclo','Sistema','Densidad org/m2','Fecha siembra','Fecha cosecha','Semanas','Dias cultivo','Organismos sembrados (larva)','Organismos cosechados','Peso g','Increm sem g','% sobrev','Org/m2','Biomasa kg','Biomasa kg/ha','Alimento kg','FCA','Costo alimento $','Costo total $','Costo total por kg $/kg','Venta total $','Precio de venta por kg $/kg','Utilidad $','Utilidad por kg $/kg','Utilidad por ha $/ha'];
+  const rows=L.map(c=>[c.esc,c.name,c.sis,c.dens,c.fs,c.fc,c.nsem,c.dc,Math.round(c.sem),Math.round(c.cos),c.pf,c.inc.toFixed(2),(c.sob*100).toFixed(1),c.orgm2.toFixed(2),Math.round(c.kg),Math.round(c.kgha),Math.round(c.al),c.fca.toFixed(2),Math.round(c.calim),Math.round(c.costo),(c.costo/c.kg).toFixed(2),Math.round(c.venta),c.pprom.toFixed(2),Math.round(c.gan),(c.gan/c.kg).toFixed(2),Math.round(c.gan/c.ha)]);
   const txt='﻿'+[H,...rows].map(r=>r.join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=`proyecto_2027_${fT}_${fS}.csv`;a.click();};
 // scroll spy
 const secs=['inicio','precios','comparativo','simulador','ciclos','graficas','ventas','temperatura'];
