@@ -368,6 +368,12 @@ html[data-theme="navy"] .modal.wide .mbody td:first-child{background:rgba(17,37,
 td.tipc{cursor:help}
 #tipBox{position:fixed;left:0;top:0;z-index:99999;max-width:400px;pointer-events:none;background:rgba(28,28,30,.93);color:#fff;font:500 11.5px/1.4 Inter,Arial,sans-serif;padding:7px 10px;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.22);white-space:pre-line;opacity:0;visibility:hidden}
 #tipBox b{color:#7FD1B9}
+#tipBox.rich{max-width:560px;white-space:normal;padding:12px 14px;font-weight:400;font-size:12px;line-height:1.45;border-radius:12px;background:rgba(26,26,28,.96)}
+#tipBox .th{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-bottom:8px}#tipBox .th b{font-size:13px;font-weight:600}#tipBox .th span{font-weight:600;font-size:14px;color:#fff;white-space:nowrap}
+#tipBox .bar{display:flex;height:7px;border-radius:4px;overflow:hidden;margin:2px 0 5px}#tipBox .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:10.5px;color:#b8b8b8;margin-bottom:8px}
+#tipBox table{border-collapse:collapse;width:100%;font-size:11.5px}#tipBox td{text-align:left;background:none!important;border:0;color:inherit;font-weight:400;padding:3.5px 0 3.5px 12px;white-space:nowrap;vertical-align:top}#tipBox td:first-child{padding-left:0}#tipBox td.r{text-align:right}#tipBox tr.hd td.r{text-align:right}#tipBox td.k{color:#c4c4c4}#tipBox td.k small{display:block;color:#9a9a9a;font-size:10.5px}
+#tipBox tr.hd td{color:#9a9a9a;font-size:10px;text-transform:uppercase;letter-spacing:.03em;padding-bottom:4px}#tipBox tr.xsp td{border-top:.5px solid rgba(255,255,255,.16)}#tipBox tr.xtt td{border-top:.5px solid rgba(255,255,255,.4);font-weight:600;padding-top:6px}#tipBox tr.xtt td.xg{color:#7FD1B9}#tipBox .neg{color:#F09595!important}
+#tipBox .sq{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}#tipBox .nt{margin-top:9px;padding:7px 9px;background:rgba(255,255,255,.07);border-radius:8px;font-size:11px;color:#c4c4c4}#tipBox .nt b{color:#fff;font-weight:600}
 </style>
 </head>
 <body>
@@ -456,6 +462,12 @@ td.tipc{cursor:help}
 
   <div class="card glass" id="ventas"><h3>Ventas por evento</h3><div class="sub" id="tblVsub"></div>
   <button class="big" data-t="tblV">⤢ Ver en grande</button><div class="tw" id="tblV"></div></div>
+
+  <div class="card glass" id="ventasMes"><h3>Ventas por mes</h3><div class="sub">Podas, cosechas, kilos, importe de venta, costo y utilidad de cada mes · se mueve con los filtros y con Precios y costos · pasa el mouse sobre el importe o el costo para ver qué se vendió ese mes</div>
+  <button class="big" data-t="tblM">⤢ Ver en grande</button><div class="tw" id="tblM"></div></div>
+
+  <div class="card glass" id="calendario"><h3>Calendario por semana</h3><div class="sub">Qué se siembra, se poda y se cosecha cada semana del año (semana ISO, lunes a domingo), con kilos e importe de venta · para planear planta y cosechadoras</div>
+  <button class="big" data-t="tblW">⤢ Ver en grande</button><div class="tw" id="tblW"></div></div>
 
   <div class="card glass" id="temperatura" style="scroll-margin-top:90px"><h3>Temperatura esperada 2027</h3><div class="sub">°C por semana · negra = 2027 esperado · naranja = 2026 real · en "10 años": roja = el mes más caliente y azul = el mes más frío (el año sale en la etiqueta y en el tooltip)</div>
    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-2px 0 10px"><div class="seg tvSeg"><button data-v="26" class="on">2026 vs 2027</button><button data-v="10">10 años</button><button data-v="all">Todo junto</button></div><span class="zInfo" style="font-size:11.5px;color:var(--muted)">Arrastra el mouse sobre la gráfica para acercar fechas · doble clic para reiniciar</span></div>
@@ -612,14 +624,29 @@ function kpis(L){
 }
 
 const PM='',KHA='<span class="pm">kg/ha/año</span>';
+function ISOW(f){const d=new Date(f+'T12:00:00Z'),dw=(d.getUTCDay()+6)%7,th=new Date(d);th.setUTCDate(d.getUTCDate()-dw+3);const y=th.getUTCFullYear(),j4=new Date(Date.UTC(y,0,4)),w=1+Math.round(((th-j4)/864e5-3+((j4.getUTCDay()+6)%7))/7);const mo=new Date(d);mo.setUTCDate(d.getUTCDate()-dw);const su=new Date(mo);su.setUTCDate(mo.getUTCDate()+6);return {w,y,mon:mo.toISOString().slice(0,10),sun:su.toISOString().slice(0,10)};}
 function tables(L){
   const H=['Tipo ciclo','Sist.','Densidad (org/m²)','Fecha siembra','Fecha cosecha','Semanas','Días cultivo','Org. sembrados (larva)','Org. cosechados','Peso (g)','Increm. sem. (g)','Sobrev. (%)','Org/m² cosechados','Biomasa (kg)','Biomasa (kg/ha)','Alimento (kg)','FCA','Costo alimento ($)','Costo total ($)','Costo total ponderado ($/kg)','Precio base ponderado ($/kg)','+ Gramo ($/kg)','Precio de venta ponderado ($/kg) (base + gramo)','Importe venta final ($)','Utilidad ($)','Utilidad ($/kg)'];
   const NC=H.length, GRp=PRC.gr||0, q=t=>String(t).replace(/"/g,'&quot;');
   const M=x=>'$'+fmt(x/1e6,2)+' M', K=x=>'$'+fmt(x,2);
-  const tipCosto=(o,lbl)=>{const lar=o.sem/1000*LARVA(),rest=o.costo-o.calim-lar;return q(`${lbl}\nAlimento: ${fmt(o.al)} kg × $${fmt(PA(),2)} = ${M(o.calim)}  (${K(o.calim/o.kg)}/kg)\nLarva: ${fmt(o.sem/1000)} millares × $${fmt(LARVA(),2)} = ${M(lar)}  (${K(lar/o.kg)}/kg)\nNómina, energía, diésel y demás: ${M(rest)}  (${K(rest/o.kg)}/kg)\n= Costo total ${M(o.costo)}  (${K(o.costo/o.kg)}/kg)\n\nLarva + nómina, energía y demás salen del costo de producción: ${o.talla?`$${fmt(PRC.ck[o.talla],2)}/kg − FCA ${fmt(PRC.fr[o.talla],2)} × $${fmt(PRC.pref,2)} = $${fmt(OTR(o.talla),2)}/kg`:'$66 / $68 / $73 según la talla, menos su alimento de referencia'}.`);};
-  const tipVenta=(evs,o,lbl)=>q(`${lbl}\n`+evs.map(e=>e.pb!=null?`${e.t}: ${fmt(e.kg)} kg × ($${fmt(e.pb,e.pb%1?2:0)} + ${fmt(GRp,GRp%1?2:0)} × ${fmt(e.p,2)} g = $${fmt(e.pr,2)}) = ${M(e.v)}`:`${e.t}: ${fmt(e.kg)} kg × $${fmt(e.pr,2)} = ${M(e.v)}`).join('\n')+`\n= ${M(o.venta)} ÷ ${fmt(o.kg)} kg = ${K(o.venta/o.kg)}/kg`);
-  const tipBase=o=>q(`Precio base ponderado = importe base ÷ kg = ${M(o.ib)} ÷ ${fmt(o.kg)} kg = ${K(o.ib/o.kg)}/kg\n+ Gramo ponderado = (importe venta − importe base) ÷ kg = ${K((o.venta-o.ib)/o.kg)}/kg\nPrecio de venta = ${K(o.ib/o.kg)} + ${K((o.venta-o.ib)/o.kg)} = ${K(o.venta/o.kg)}/kg`);
-  const tipU=o=>q(`Utilidad = importe venta − costo total\n${M(o.venta)} − ${M(o.costo)} = ${(o.venta<o.costo?'−':'')+M(Math.abs(o.venta-o.costo))}\nPor kg: ${K(o.venta/o.kg)} − ${K(o.costo/o.kg)} = ${(o.venta<o.costo?'−':'')+K(Math.abs((o.venta-o.costo)/o.kg))}/kg\nMargen: ${fmt((o.venta-o.costo)/o.venta*100,1)}% de la venta`);
+  const CA='#EF9F27',CL='#85B7EB',CO='#AFA9EC',CB='#5B9BE0',CG='#5DCAA5',CV='#7FD1B9',CC='#F0997B';
+  const TT=o=>q(JSON.stringify(o)),C4=['Concepto','Cálculo','Importe','$/kg'];
+  const NM=x=>(x<0?'−':'')+M(Math.abs(x)),NK=x=>(x<0?'−':'')+K(Math.abs(x));
+  const tipCosto=(o,lbl)=>{const lar=o.sem/1000*LARVA(),rest=o.costo-o.calim-lar;return TT({h:lbl+' · Costo total',v:M(o.costo),bar:[['Alimento',o.calim,CA],['Larva',lar,CL],['Nómina, energía y demás',rest,CO]],cols:C4,rows:[
+    {c:CA,l:'Alimento',k:`${fmt(o.al)} kg × $${fmt(PA(),2)}`,v:M(o.calim),p:K(o.calim/o.kg)},
+    {c:CL,l:'Larva',k:`${fmt(o.sem/1000)} millares × $${fmt(LARVA(),2)}`,v:M(lar),p:K(lar/o.kg)},
+    {c:CO,l:'Nómina, energía, diésel',k:'resto del costo de producción',v:M(rest),p:K(rest/o.kg)},
+    {t:1,l:'Costo total',k:`${fmt(o.kg)} kg`,v:M(o.costo),p:K(o.costo/o.kg)}],
+    note:o.talla?`Larva + nómina y demás salen del costo de producción: **$${fmt(PRC.ck[o.talla],2)}/kg − (FCA ${fmt(PRC.fr[o.talla],2)} × $${fmt(PRC.pref,2)}) = $${fmt(OTR(o.talla),2)}/kg**`:'Larva + nómina y demás salen del costo de producción de cada talla ($66 / $68 / $73) menos su alimento de referencia.'});};
+  const tipVenta=(evs,o,lbl)=>TT({h:lbl+' · Importe de venta',v:M(o.venta),bar:[['Precio base',o.ib,CB],['+ Gramo',o.venta-o.ib,CG]],cols:C4,rows:evs.map(e=>({c:e.t==='Cosecha final'?CG:CA,l:e.t,k:`${fmt(e.kg)} kg × $${fmt(e.pr,2)}`,k2:e.pb!=null?`$${fmt(e.pb,e.pb%1?2:0)} base + ${fmt(GRp,GRp%1?2:0)} × ${fmt(e.p,2)} g`:'',v:M(e.v),p:K(e.pr)})).concat([{t:1,l:'Importe venta',k:`${fmt(o.kg)} kg`,v:M(o.venta),p:K(o.venta/o.kg)}])});
+  const tipBase=o=>TT({h:'Precio de venta ponderado',v:K(o.venta/o.kg)+'/kg',bar:[['Precio base',o.ib,CB],['+ Gramo',o.venta-o.ib,CG]],cols:C4,rows:[
+    {c:CB,l:'Precio base',k:'importe base ÷ kg',k2:`${M(o.ib)} ÷ ${fmt(o.kg)} kg`,v:M(o.ib),p:K(o.ib/o.kg)},
+    {c:CG,l:'+ Gramo',k:'(venta − importe base) ÷ kg',k2:`${M(o.venta-o.ib)} ÷ ${fmt(o.kg)} kg`,v:M(o.venta-o.ib),p:K((o.venta-o.ib)/o.kg)},
+    {t:1,l:'Precio de venta',k:'base + gramo',v:M(o.venta),p:K(o.venta/o.kg)}]});
+  const tipU=o=>{const u=o.venta-o.costo;return TT({h:'Utilidad',v:NM(u),cols:C4,rows:[
+    {c:CV,l:'Importe venta',v:M(o.venta),p:K(o.venta/o.kg)},
+    {c:CC,l:'− Costo total',k:'alimento + larva + nómina y demás',v:'−'+M(o.costo),p:'−'+K(o.costo/o.kg)},
+    {t:1,n:u<0,l:'Utilidad',k:`${fmt(o.kg)} kg`,v:NM(u),p:NK(u/o.kg)}],note:`Margen: **${fmt(u/o.venta*100,1)}%** de la venta`});};
   const right=(o,evs,lbl)=>{const u=o.venta-o.costo;return `<td>${mon(o.calim)}</td><td data-tip="${tipCosto(o,lbl)}" class="tipc">${mon(o.costo)}</td><td data-tip="${tipCosto(o,lbl)}" class="tipc"><b>$${fmt(o.costo/o.kg,2)}</b></td><td data-tip="${tipBase(o)}" class="tipc">$${fmt(o.ib/o.kg,2)}</td><td data-tip="${tipBase(o)}" class="tipc">+ $${fmt((o.venta-o.ib)/o.kg,2)}</td><td data-tip="${tipVenta(evs,o,lbl)}" class="tipc"><b>$${fmt(o.venta/o.kg,2)}</b></td><td data-tip="${tipVenta(evs,o,lbl)}" class="tipc"><b>${mon(o.venta)}</b></td><td data-tip="${tipU(o)}" class="tipc"><b class="${u<0?'neg':''}">${mon(u)}</b></td><td data-tip="${tipU(o)}" class="tipc ${u<0?'neg':''}">${u<0?'−':''}$${fmt(Math.abs(u/o.kg),2)}</td>`;};
   const agg=G=>{const s=k=>G.reduce((a,c)=>a+c[k],0);return {kg:s('kg'),al:s('al'),calim:s('calim'),costo:s('costo'),venta:s('venta'),ib:s('ib'),sem:s('sem'),talla:G.every(c=>c.talla===G[0].talla)?G[0].talla:0};};
   let h='<table class="ctr" id="tblCic"><thead><tr>'+H.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';let rid=0;
@@ -640,25 +667,63 @@ function tables(L){
     totG(G,`TOTAL ${t} g × ${nc}<div style="font-weight:500;font-size:10.5px;opacity:.8">${sis.length>1?'granja completa (500 ha + 100 ha)':HAL(sis[0])+(SITE==='ow'?' · Owen 1 + 2':'')}</div>`,`TOTAL ${t} g × ${nc}`);});
   h+='</tbody></table>'+'<div style="font-size:11.5px;color:var(--muted);margin-top:8px">Toca ▸ junto a cada ciclo para ver sus podas y la cosecha final con su precio base + gramo. Pasa el mouse sobre los costos, precios y la utilidad para ver de dónde sale cada número.'+(tallas.length>1?' Cada renglón negro es una opción: las tallas son alternativas, no se suman entre sí.':'')+'</div>';
   $('tbl').innerHTML=h;
-  const HV=['Ciclo / evento','Fecha','Días','Peso prom. (g)','Talla','Biomasa (kg)','Biomasa (kg/ha)','Organismos','Precio base ($/kg)','+ Gramo ($/kg)','Precio base + gramo ($/kg)','Importe venta final ($)','Costo alimento ($)','Costo total ($)','Costo total ponderado ($/kg)','Utilidad ($)','Utilidad ($/kg)'];
+  const HV=['Ciclo / evento','Fecha','Semana','Días','Peso prom. (g)','Talla','Biomasa (kg)','Biomasa (kg/ha)','Organismos','Precio base ($/kg)','+ Gramo ($/kg)','Precio base + gramo ($/kg)','Importe venta final ($)','Costo alimento ($)','Costo total ($)','Costo total ponderado ($/kg)','Utilidad ($)','Utilidad ($/kg)'];
   const SU=x=>(x<0?'−':'+')+'$'+fmt(Math.abs(x)),SU2=x=>(x<0?'−':'+')+'$'+fmt(Math.abs(x),2),TL=p=>TLAB[PRC.tiers.reduce((a,t,k)=>p>=t[0]?k:a,0)];
   let v='<table class="ctr" id="tblEv"><thead><tr>'+HV.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';
-  const sumRow=(cls,lbl,o,dias,peso,kgha,org,evs,tl)=>{const u=o.venta-o.costo;return `<tr class="${cls}"><td class="l lb">${lbl}</td><td></td><td>${dias}</td><td>${peso}</td><td></td><td><b>${fmt(o.kg)}</b></td><td>${kgha}</td><td>${org}</td><td data-tip="${tipBase(o)}" class="tipc">$${fmt(o.ib/o.kg,2)}</td><td data-tip="${tipBase(o)}" class="tipc">+ ${fmt((o.venta-o.ib)/o.kg,2)}</td><td data-tip="${tipVenta(evs,o,tl)}" class="tipc"><b>$${fmt(o.venta/o.kg,2)}</b></td><td data-tip="${tipVenta(evs,o,tl)}" class="tipc"><b>${mon(o.venta)}</b></td><td>${mon(o.calim)}</td><td data-tip="${tipCosto(o,tl)}" class="tipc"><b>${mon(o.costo)}</b></td><td data-tip="${tipCosto(o,tl)}" class="tipc"><b>$${fmt(o.costo/o.kg,2)}</b></td><td data-tip="${tipU(o)}" class="tipc ${u<0?'neg':''}"><b>${SU(u)}</b></td><td data-tip="${tipU(o)}" class="tipc ${u<0?'neg':''}"><b>${SU2(u/o.kg)}</b></td></tr>`;};
+  const sumRow=(cls,lbl,o,dias,peso,kgha,org,evs,tl)=>{const u=o.venta-o.costo;return `<tr class="${cls}"><td class="l lb">${lbl}</td><td></td><td></td><td>${dias}</td><td>${peso}</td><td></td><td><b>${fmt(o.kg)}</b></td><td>${kgha}</td><td>${org}</td><td data-tip="${tipBase(o)}" class="tipc">$${fmt(o.ib/o.kg,2)}</td><td data-tip="${tipBase(o)}" class="tipc">+ ${fmt((o.venta-o.ib)/o.kg,2)}</td><td data-tip="${tipVenta(evs,o,tl)}" class="tipc"><b>$${fmt(o.venta/o.kg,2)}</b></td><td data-tip="${tipVenta(evs,o,tl)}" class="tipc"><b>${mon(o.venta)}</b></td><td>${mon(o.calim)}</td><td data-tip="${tipCosto(o,tl)}" class="tipc"><b>${mon(o.costo)}</b></td><td data-tip="${tipCosto(o,tl)}" class="tipc"><b>$${fmt(o.costo/o.kg,2)}</b></td><td data-tip="${tipU(o)}" class="tipc ${u<0?'neg':''}"><b>${SU(u)}</b></td><td data-tip="${tipU(o)}" class="tipc ${u<0?'neg':''}"><b>${SU2(u/o.kg)}</b></td></tr>`;};
   const tallasV=[...new Set(L.map(c=>c.talla))];
   tallasV.forEach(t=>{const GT=L.filter(c=>c.talla==t);
     [...new Set(GT.map(c=>c.esc))].forEach(e=>{const G=GT.filter(c=>c.esc===e),nc=G.length;
       v+=`<tr class="grp"><td colspan="${HV.length}"><span class="dot" style="background:${escCol(e)}"></span>${t} g × ${nc} · ${G[0].sis==='semi'?'Semi':'Tec'} ${G[0].ha} ha${SITE==='ow'?' (Owen 1 + 2)':''}</td></tr>`;
       G.forEach(c=>{c.ev.forEach((ev,k)=>{const st=ev.t==='Cosecha final'?'<span class="tag g">● Cosecha final</span>':`<span class="tag w">● ${ev.t}</span>`,wk=c.weeks.find(x=>x.f===ev.f)||{dc:''},u=ev.v-ev.co;
-          const tipEC=q(`${c.name} · ${ev.t}\nAlimento asignado: ${fmt(ev.al)} kg × $${fmt(PA(),2)} = ${M(ev.ca)}  (${K(ev.ca/ev.kg)}/kg)\nLarva (por camarones): ${M(ev.cl)}  (${K(ev.cl/ev.kg)}/kg)\nNómina, energía, diésel y demás: ${M(ev.cr)}  (${K(ev.cr/ev.kg)}/kg)\n= Costo total ${M(ev.co)}  (${K(ev.co/ev.kg)}/kg)`);
-          const tipEB=q(`${ev.t} · ${TL(ev.p)}\nImporte base: ${fmt(ev.kg)} kg × $${fmt(ev.pb,ev.pb%1?2:0)} = ${M(ev.kg*ev.pb)}\n+ Gramo: ${fmt(ev.kg)} kg × ${fmt(GRp,GRp%1?2:0)} × ${fmt(ev.p,2)} g = ${M(ev.kg*GRp*ev.p)}\n= Importe venta final ${M(ev.v)}`);
-          const tipEU=q(`Utilidad de ${ev.t.toLowerCase()}\n${M(ev.v)} − ${M(ev.co)} = ${(u<0?'−':'')+M(Math.abs(u))}\nPor kg: $${fmt(ev.pr,2)} − ${K(ev.co/ev.kg)} = ${SU2(u/ev.kg)}/kg`);
-          v+=`<tr><td class="l">${k===0?`<span class="dot" style="background:${escCol(c.esc)}"></span>${c.name} · `:'<span style="display:inline-block;width:14px"></span>'}${st}</td><td>${fd(ev.f)}</td><td>${wk.dc}</td><td>${fmt(ev.p,2)}</td><td>${TL(ev.p)}</td><td>${fmt(ev.kg)}</td><td>${fmt(ev.kg/c.ha)}</td><td>${fmt(ev.org)}</td><td data-tip="${tipEB}" class="tipc">$${fmt(ev.pb,ev.pb%1?2:0)}</td><td data-tip="${tipEB}" class="tipc">+ ${fmt(GRp*ev.p,2)}</td><td><b>$${fmt(ev.pr,2)}</b></td><td><b>${mon(ev.v)}</b></td><td>${mon(ev.ca)}</td><td data-tip="${tipEC}" class="tipc">${mon(ev.co)}</td><td data-tip="${tipEC}" class="tipc"><b>$${fmt(ev.co/ev.kg,2)}</b></td><td data-tip="${tipEU}" class="tipc ${u<0?'neg':''}"><b>${SU(u)}</b></td><td data-tip="${tipEU}" class="tipc ${u<0?'neg':''}">${SU2(u/ev.kg)}</td></tr>`;});
+          const lbE=`${c.name} · ${ev.t}`;
+          const tipEC=TT({h:lbE+' · Costo',v:M(ev.co),bar:[['Alimento',ev.ca,CA],['Larva',ev.cl,CL],['Nómina, energía y demás',ev.cr,CO]],cols:C4,rows:[
+            {c:CA,l:'Alimento asignado',k:`${fmt(ev.al)} kg × $${fmt(PA(),2)}`,v:M(ev.ca),p:K(ev.ca/ev.kg)},
+            {c:CL,l:'Larva',k:'repartida por camarones',v:M(ev.cl),p:K(ev.cl/ev.kg)},
+            {c:CO,l:'Nómina, energía, diésel',k:'repartida por biomasa',v:M(ev.cr),p:K(ev.cr/ev.kg)},
+            {t:1,l:'Costo total',k:`${fmt(ev.kg)} kg`,v:M(ev.co),p:K(ev.co/ev.kg)}]});
+          const tipEB=TT({h:`${ev.t} · ${TL(ev.p)} · Venta`,v:M(ev.v),bar:[['Precio base',ev.kg*ev.pb,CB],['+ Gramo',ev.kg*GRp*ev.p,CG]],cols:C4,rows:[
+            {c:CB,l:'Importe base',k:`${fmt(ev.kg)} kg × $${fmt(ev.pb,ev.pb%1?2:0)}`,v:M(ev.kg*ev.pb),p:K(ev.pb)},
+            {c:CG,l:'+ Gramo',k:`${fmt(ev.kg)} kg × ${fmt(GRp,GRp%1?2:0)} × ${fmt(ev.p,2)} g`,v:M(ev.kg*GRp*ev.p),p:K(GRp*ev.p)},
+            {t:1,l:'Importe venta final',k:`${fmt(ev.kg)} kg`,v:M(ev.v),p:K(ev.pr)}]});
+          const tipEU=TT({h:`Utilidad de ${ev.t.toLowerCase()}`,v:NM(u),cols:C4,rows:[
+            {c:CV,l:'Importe venta',v:M(ev.v),p:K(ev.pr)},
+            {c:CC,l:'− Costo total',v:'−'+M(ev.co),p:'−'+K(ev.co/ev.kg)},
+            {t:1,n:u<0,l:'Utilidad',k:`${fmt(ev.kg)} kg`,v:NM(u),p:NK(u/ev.kg)}]});
+          v+=`<tr><td class="l">${k===0?`<span class="dot" style="background:${escCol(c.esc)}"></span>${c.name} · `:'<span style="display:inline-block;width:14px"></span>'}${st}</td><td>${fd(ev.f)}</td><td><b>Sem ${ISOW(ev.f).w}</b></td><td>${wk.dc}</td><td>${fmt(ev.p,2)}</td><td>${TL(ev.p)}</td><td>${fmt(ev.kg)}</td><td>${fmt(ev.kg/c.ha)}</td><td>${fmt(ev.org)}</td><td data-tip="${tipEB}" class="tipc">$${fmt(ev.pb,ev.pb%1?2:0)}</td><td data-tip="${tipEB}" class="tipc">+ ${fmt(GRp*ev.p,2)}</td><td><b>$${fmt(ev.pr,2)}</b></td><td><b>${mon(ev.v)}</b></td><td>${mon(ev.ca)}</td><td data-tip="${tipEC}" class="tipc">${mon(ev.co)}</td><td data-tip="${tipEC}" class="tipc"><b>$${fmt(ev.co/ev.kg,2)}</b></td><td data-tip="${tipEU}" class="tipc ${u<0?'neg':''}"><b>${SU(u)}</b></td><td data-tip="${tipEU}" class="tipc ${u<0?'neg':''}">${SU2(u/ev.kg)}</td></tr>`;});
         v+=sumRow('sub',`Total ${c.name}`,c,c.dc,fmt(c.pf,2),fmt(c.kgha),fmt(c.cos),c.ev,c.name);});});
     const A=agg(GT),HA=[...new Set(GT.map(c=>c.esc))].reduce((a,e)=>a+GT.find(c=>c.esc===e).ha,0),sis=[...new Set(GT.map(c=>c.sis))],nc=Math.max(...sis.map(x=>GT.filter(c=>c.sis===x).length));
     const lb=`TOTAL ${t} g × ${nc}<div style="font-weight:500;font-size:10.5px;opacity:.8">${sis.length>1?'granja completa (500 ha + 100 ha)':HAL(sis[0])+(SITE==='ow'?' · Owen 1 + 2':'')}</div>`;
     v+=sumRow('tot',lb,A,'',fmt(GT.reduce((a,c)=>a+c.pf,0)/GT.length,2),`${fmt(A.kg/HA)}${KHA}`,fmt(GT.reduce((a,c)=>a+c.cos,0)),GT.map(c=>({t:c.name,kg:c.kg,pr:c.venta/c.kg,v:c.venta})),`TOTAL ${t} g × ${nc}`);});
   v+='</tbody></table>'+(tallasV.length>1?'<div style="font-size:11.5px;color:var(--muted);margin-top:8px">Cada renglón negro es una opción: las tallas son alternativas, no se suman entre sí.</div>':'');
   $('tblV').innerHTML=v;
+  {// ---- Ventas por mes
+  const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const mOf=f=>new Date(f+'T12:00:00').getMonth(),R={};
+  L.forEach(c=>{c.weeks.forEach(w=>{const m=mOf(w.f),o=R[m]=R[m]||{np:0,nc:0,kg:0,v:0,al:0,ca:0,oc:0,ev:[]};o.al+=w.al;o.ca+=w.al*PA();});
+    c.ev.forEach(e=>{const m=mOf(e.f),o=R[m]=R[m]||{np:0,nc:0,kg:0,v:0,al:0,ca:0,oc:0,ev:[]};if(e.t==='Cosecha final')o.nc++;else o.np++;o.kg+=e.kg;o.v+=e.v;o.oc+=e.cl+e.cr;o.ev.push({c:e.t==='Cosecha final'?CG:CA,l:`${fd(e.f)} · ${e.t}`,k:`${c.name} · ${fmt(e.kg)} kg × $${fmt(e.pr,2)}`,v:M(e.v),p:K(e.pr)});});});
+  const ms=Object.keys(R).map(Number).sort((a,b)=>a-b);let T={np:0,nc:0,kg:0,v:0,al:0,ca:0,oc:0};
+  let t='<table class="ctr" id="tblMes"><thead><tr>'+['Mes','Podas','Cosechas','Kilos vendidos','Precio promedio ($/kg)','Importe venta ($)','Alimento (t)','Costo alimento ($)','Larva y operación de los eventos ($)','Costo total del mes ($)','Utilidad del mes ($)'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';
+  ms.forEach(m=>{const o=R[m],ct=o.ca+o.oc,u=o.v-ct;Object.keys(T).forEach(k=>T[k]+=o[k]);
+    const tip=TT({h:`${MESL[m]} 2027`,v:'Utilidad '+NM(u),cols:C4,rows:o.ev.concat([{t:1,l:'Importe venta',k:o.kg?`${fmt(o.kg)} kg`:'sin podas ni cosechas',v:M(o.v),p:o.kg?K(o.v/o.kg):''},
+      {s:1,c:CA,l:'Alimento del mes',k:`${fmt(o.al)} kg × $${fmt(PA(),2)}`,v:M(o.ca)},{c:CO,l:'Larva y operación',k:'de las podas y cosechas del mes',v:M(o.oc)},
+      {t:1,l:'Costo total del mes',v:M(ct)},{t:1,n:u<0,l:'Utilidad del mes',v:NM(u)}])});
+    t+=`<tr><td class="l"><b>${MESL[m]}</b></td><td>${o.np||'–'}</td><td>${o.nc||'–'}</td><td>${o.kg?fmt(o.kg):'–'}</td><td>${o.kg?'$'+fmt(o.v/o.kg,2):'–'}</td><td data-tip="${tip}" class="tipc"><b>${o.v?mon(o.v):'–'}</b></td><td>${fmt(o.al/1000,1)}</td><td>${mon(o.ca)}</td><td>${o.oc?mon(o.oc):'–'}</td><td data-tip="${tip}" class="tipc">${mon(ct)}</td><td class="${u<0?'neg':''}"><b>${SU(u)}</b></td></tr>`;});
+  const ctT=T.ca+T.oc,uT=T.v-ctT;
+  t+=`<tr class="tot"><td class="l lb">TOTAL</td><td>${T.np}</td><td>${T.nc}</td><td>${fmt(T.kg)}</td><td>$${fmt(T.v/T.kg,2)}</td><td><b>${mon(T.v)}</b></td><td>${fmt(T.al/1000,1)}</td><td>${mon(T.ca)}</td><td>${mon(T.oc)}</td><td>${mon(ctT)}</td><td><b>${SU(uT)}</b></td></tr></tbody></table>`;
+  t+=`<div style="font-size:11.5px;color:var(--muted);margin-top:8px">El costo de cada mes = alimento que se da ese mes + larva y operación de las podas y cosechas del mes (igual que la gráfica "Ventas vs costo de producción por mes"). Los meses sin venta solo tienen alimento, por eso salen en negativo.${tallasV.length>1?' Con varias tallas a la vez se suman alternativas: filtra una talla para ver un proyecto.':''}</div>`;
+  $('tblM').innerHTML=t;
+  // ---- Calendario por semana
+  const W={};const add=(f,o)=>{const k=ISOW(f);const x=W[k.w]=W[k.w]||{...k,items:[],kg:0,v:0,np:0,nc:0,ns:0};o(x);};
+  L.forEach(c=>{add(c.weeks[0].f,x=>{x.ns++;x.items.push({f:c.weeks[0].f,cls:'s',txt:`Siembra · ${c.name}`,sub:`${fmt(c.sem)} org. (${c.dens}/m²)`});});
+    c.ev.forEach(e=>add(e.f,x=>{if(e.t==='Cosecha final')x.nc++;else x.np++;x.kg+=e.kg;x.v+=e.v;x.items.push({f:e.f,cls:e.t==='Cosecha final'?'c':'p',txt:`${e.t} · ${c.name}`,sub:`${fmt(e.kg)} kg · ${fmt(e.p,2)} g · $${fmt(e.pr,2)}/kg = ${mon(e.v)}`});}));});
+  const ws=Object.values(W).sort((a,b)=>a.w-b.w);let TW={kg:0,v:0,np:0,nc:0,ns:0};
+  let cw='<table class="ctr" id="tblSem"><thead><tr>'+['Semana','Del – al','Mes','Qué se hace','Siembras','Podas','Cosechas','Kilos vendidos','Importe venta ($)'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';
+  ws.forEach(x=>{['kg','v','np','nc','ns'].forEach(k=>TW[k]+=x[k]);x.items.sort((a,b)=>a.f<b.f?-1:1);
+    const li=x.items.map(i=>`<div style="padding:2px 0;white-space:nowrap"><span class="tag ${i.cls==='c'?'g':(i.cls==='p'?'w':'')}" style="${i.cls==='s'?'background:rgba(59,123,224,.14);color:#2F62B5':''}">${i.cls==='s'?'Siembra':(i.cls==='c'?'Cosecha':'Poda')}</span> ${fd(i.f)} · ${i.txt.split(' · ').slice(1).join(' · ')}${i.txt.startsWith('Poda')?' · '+i.txt.split(' · ')[0]:''}<span style="color:var(--muted);font-size:11.5px"> — ${i.sub}</span></div>`).join('');
+    t=''; cw+=`<tr><td><b>Sem ${x.w}</b></td><td>${fd(x.mon)} – ${fd(x.sun)}</td><td>${MESL[new Date(x.mon+'T12:00:00').getMonth()]}</td><td class="l" style="text-align:left">${li}</td><td>${x.ns||'–'}</td><td>${x.np||'–'}</td><td>${x.nc||'–'}</td><td>${x.kg?fmt(x.kg):'–'}</td><td><b>${x.v?mon(x.v):'–'}</b></td></tr>`;});
+  cw+=`<tr class="tot"><td class="l lb">TOTAL</td><td></td><td></td><td class="l">${ws.length} semanas con actividad</td><td>${TW.ns}</td><td>${TW.np}</td><td>${TW.nc}</td><td>${fmt(TW.kg)}</td><td><b>${mon(TW.v)}</b></td></tr></tbody></table>`;
+  $('tblW').innerHTML=cw;}
   let t='<table><thead><tr><th>Mes</th><th>g/sem prom.</th><th>Mín.</th><th>Máx.</th><th>Lectura</th></tr></thead><tbody>';
   mgCalc(L);const sT=$('tblTsub');if(sT)sT.textContent=`Incremento semanal promedio en ${L.length===14?'las 14 corridas':L.length===1?'la corrida del filtro':'las '+L.length+' corridas del filtro'} (semana 4 en adelante)`;
   if(!MG.length)t+='<tr><td colspan="5">Sin datos para este filtro</td></tr>';
@@ -1155,7 +1220,13 @@ setTheme(document.documentElement.getAttribute('data-theme')||'blanco',true);spy
 (function(){const tb=document.createElement('div');tb.id='tipBox';document.body.appendChild(tb);let cur=null;
 const hide=()=>{cur=null;tb.style.opacity=0;tb.style.visibility='hidden';};
 const place=(x0,y0)=>{const w=tb.offsetWidth,h=tb.offsetHeight;let x=x0+14,y=y0+16;if(x+w>innerWidth-8)x=x0-w-14;if(y+h>innerHeight-8)y=y0-h-12;tb.style.left=Math.max(6,x)+'px';tb.style.top=Math.max(6,y)+'px';};
-const show=(t,e)=>{if(cur!==t){cur=t;const lines=t.getAttribute('data-tip').split('\n');tb.innerHTML=lines.map((l,i)=>i===0?'<b>'+l.replace(/</g,'&lt;')+'</b>':l.replace(/</g,'&lt;')).join('\n');}tb.style.visibility='visible';place(e.clientX,e.clientY);tb.style.opacity=1;};
+const E=x=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const rich=o=>{let h=`<div class="th"><b>${E(o.h)}</b>${o.v!=null?`<span>${E(o.v)}</span>`:''}</div>`;
+  if(o.bar){const T=o.bar.reduce((a,b)=>a+Math.max(0,b[1]),0)||1;h+='<div class="bar">'+o.bar.map(b=>`<div style="width:${Math.max(0,b[1])/T*100}%;background:${b[2]}"></div>`).join('')+'</div><div class="lg">'+o.bar.map(b=>`<span><i class="sq" style="background:${b[2]}"></i>${E(b[0])} ${Math.round(Math.max(0,b[1])/T*100)}%</span>`).join('')+'</div>';}
+  h+='<table>'+(o.cols?'<tr class="hd">'+o.cols.map((c,i)=>`<td class="${i>1?'r':''}">${E(c)}</td>`).join('')+'</tr>':'');
+  (o.rows||[]).forEach((r,j)=>{const cl=r.t?'xtt':(r.s||j===0?'xsp':'');h+=`<tr class="${cl}"><td>${r.c?`<i class="sq" style="background:${r.c}"></i>`:''}${E(r.l)}</td><td class="k">${E(r.k||'')}${r.k2?`<small>${E(r.k2)}</small>`:''}</td><td class="r ${r.n?'neg':''}">${E(r.v||'')}</td>${o.cols&&o.cols.length>3?`<td class="r ${r.t?'xg':''} ${r.n?'neg':''}">${E(r.p||'')}</td>`:''}</tr>`;});
+  h+='</table>';if(o.note)h+=`<div class="nt">${E(o.note).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</div>`;return h;};
+const show=(t,e)=>{if(cur!==t){cur=t;const raw=t.getAttribute('data-tip');if(raw.charAt(0)==='{'){tb.classList.add('rich');try{tb.innerHTML=rich(JSON.parse(raw));}catch(_){tb.textContent=raw;}}else{tb.classList.remove('rich');const lines=raw.split('\n');tb.innerHTML=lines.map((l,i)=>i===0?'<b>'+l.replace(/</g,'&lt;')+'</b>':l.replace(/</g,'&lt;')).join('\n');}}tb.style.visibility='visible';place(e.clientX,e.clientY);tb.style.opacity=1;};
 document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t)show(t,e);else if(cur)hide();},{passive:true});
 ['scroll','wheel','mousedown','touchstart'].forEach(ev=>document.addEventListener(ev,hide,{capture:true,passive:true}));
 document.documentElement.addEventListener('mouseleave',hide);window.addEventListener('blur',hide);
