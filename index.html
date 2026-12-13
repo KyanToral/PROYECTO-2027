@@ -412,6 +412,27 @@ body.mact .meta2{display:none!important}body.mmeta .ckbox{visibility:hidden}
 .kpi .vs{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}.kpi .vs b{font-weight:800}
 .pc-c .meta2{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(220,239,213,.45)}
 .pc-c .meta2 label{color:#2F5E1E}
+input.bad{outline:2px solid #C0392B!important;background:#FBE3E0!important;color:#8A1F14!important}
+#kpis.alt{grid-template-columns:repeat(3,minmax(0,1fr))}
+.altn{grid-column:1/-1;background:rgba(214,158,46,.16);border:1px solid rgba(214,158,46,.4);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:12.5px}
+.altf{grid-column:1/-1;font-size:11.5px;color:var(--muted);margin-top:-4px}
+.altc .ah{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.altc .tg{font:800 20px Inter}.altc .rk{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--glass3);border:1px solid var(--edge2)}
+.altc.best{outline:2px solid #2F9C7E}.altc.best .rk{background:#DCEFD5;color:#2F5E1E;border-color:#B8DCA8}.altc.best .v{color:#1F7A5C}
+.altc .arl{border-top:1px solid var(--edge2);margin-top:10px;padding-top:8px;font-size:12.5px}
+.altc .ar{display:flex;justify-content:space-between;padding:3px 0}.altc .ar span{color:var(--muted)}
+.altc .altb{width:100%;margin-top:10px;justify-content:center}
+@media(max-width:900px){#kpis.alt{grid-template-columns:1fr}}
+#cpDona{border-radius:18px;padding:14px 18px;margin:0 0 14px}
+.cpdh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:12px}.cpdh b{font-size:14px}.cpdh span{font-size:11.5px;color:var(--muted)}
+.cpdb{display:grid;grid-template-columns:150px minmax(200px,1fr) minmax(0,1.6fr);gap:22px;align-items:center}
+.dn{width:150px;height:150px;border-radius:50%;position:relative}.dn>div{position:absolute;inset:27px;border-radius:50%;background:var(--card,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center}
+html[data-theme="navy"] .dn>div{background:#1b2a40}.dn b{font:800 21px Inter}.dn small{font-size:11px;color:var(--muted)}
+.dl div{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0}.dl i,.dt i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.dl p{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+.dt{width:100%;border-collapse:collapse;font-size:12.5px}.dt th{text-align:right;font-size:11px;color:var(--muted);font-weight:700;padding:5px 6px;border-bottom:1px solid var(--edge2)}.dt th:first-child,.dt td:first-child{text-align:left}
+.dt td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--edge2);white-space:nowrap}.dt td small{display:block;font-size:10.5px;color:var(--muted);margin-left:18px;white-space:normal}.dt tr.tt td{font-weight:800;border-bottom:0}
+@media(max-width:1000px){.cpdb{grid-template-columns:150px 1fr}.dt{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -501,10 +522,10 @@ body.mact .meta2{display:none!important}body.mmeta .ckbox{visibility:hidden}
    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:-2px 0 10px"><div class="seg" id="c11Seg"><button data-v="$" class="on">En pesos ($)</button><button data-v="%">En porcentaje (%)</button></div><span id="c11Tot" style="font-size:12px;color:var(--muted);line-height:1.45"></span></div>
    <button class="big" data-c="c11">⤢ Ver en grande</button><div class="cw" style="height:340px"><canvas id="c11"></canvas></div></div>
 
-  <div class="card glass" id="conceptos" style="scroll-margin-top:90px"><h3>Alimento y larva por mes</h3><div class="sub" id="cpSub"></div>
-   <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:2px 0 10px"><span style="font-size:11.5px;color:var(--muted);font-weight:700">Sitio</span><div class="seg" id="cpSite"></div><span style="font-size:11.5px;color:var(--muted);font-weight:700">Proyecto</span><div class="seg" id="cpTal"></div></div>
-   <div class="cpCards" id="cpCards"></div>
-   <button class="big" data-c="c12">⤢ Ver en grande</button><div class="cw" style="height:400px;margin-top:6px"><canvas id="c12"></canvas></div>
+  <div class="card glass" id="conceptos" style="scroll-margin-top:90px"><h3>Desglose del costo de producción</h3><div class="sub" id="cpSub"></div>
+   <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:2px 0 10px"><span style="font-size:11.5px;color:var(--muted);font-weight:700">Sitio</span><div class="seg" id="cpSite"></div><span style="font-size:11.5px;color:var(--muted);font-weight:700">Proyecto</span><div class="seg" id="cpTal"></div><span id="cpAltL" style="font-size:11.5px;color:var(--muted);font-weight:700;display:none">Ver proyecto</span><div class="seg" id="cpAlt" style="display:none"></div></div><div class="altn" id="cpAltN" style="display:none;margin:0 0 10px"></div>
+   <div class="cpd glass" id="cpDona"></div>
+   <div class="cpCards" id="cpCards" style="display:none"></div>
    <div style="font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5" id="cpFoot"></div></div>
   <div class="card glass" id="ventas"><h3>Ventas por evento</h3><div class="sub" id="tblVsub"></div>
   <button class="big" data-t="tblV">⤢ Ver en grande</button><div class="tw" id="tblV"></div></div>
@@ -637,7 +658,7 @@ function calc(c,pa){
   return {...c,weeks:w,kF,ev,ib:ev.reduce((a,e)=>a+e.kg*e.pb,0),name:`${SITE==='all'?(c.site==='ow'?'Owen · ':'SF · '):''}${c.cic===1?'1er':c.cic===2?'2do':'3er'} ciclo ${c.ha} ha ${c.talla} g`,costoA:al*pa+otA,ganA:v-al*pa-otA,sem,cos,sob:cos/sem,kg,kgha:kg/c.ha,al,fca:al/kg,calim:al*pa,otros:ot,ld,costo:al*pa+ot,venta:v,gan:v-al*pa-ot,galim:v-al*pa,
     fs:w[0].f,fc:L.f,dc:L.dc,nsem:w.length,pf:L.p,inc:(L.p-w[0].p)/(L.dc/7),orgm2:cos/(c.ha*1e4),pprom:v/kg,maxb:Math.max(...w.map(x=>x.org*x.p/1000/c.ha))};
 }
-const PA=()=>+$('pAlim').value||0;
+let PAV=20.5;const PA=()=>PAV;
 function sel(){return DATA.filter(siteOK).map(c=>calc(c,PA())).filter(c=>(fT==='all'||c.talla==fT)&&(fS==='all'||c.sis===fS));}
 function allC(){return DATA.filter(siteOK).map(c=>calc(c,PA()));}
 function byEsc(list){const m={};list.forEach(c=>{const o=m[c.esc]||(m[c.esc]={esc:c.esc,sis:c.sis,talla:c.talla,ha:0,_s:{},kg:0,al:0,calim:0,otros:0,costo:0,venta:0,gan:0,galim:0,sem:0,cos:0,n:0});['kg','al','calim','otros','costo','venta','gan','galim','sem','cos'].forEach(k=>o[k]+=c[k]);if(!o._s[c.site||'x']){o._s[c.site||'x']=1;o.ha+=c.ha;}o.n++;});
@@ -677,6 +698,8 @@ function setTicker(t){const el=$('askTxt');if(el._t===t)return;el._t=t;
   el.style.animation='none';void el.offsetWidth;el.style.animation='';}
 
 function kpis(L){
+  const tl=[...new Set(L.map(c=>c.talla))];if(fT==='all'&&tl.length>1){kpisAlt(L,tl);return;}
+  $('kpis').classList.remove('alt');
   const s=k=>L.reduce((a,c)=>a+c[k],0), ha=HAof(L);
   const kg=s('kg'),al=s('al'),v=s('venta'),co=s('costo'),ca=s('calim'),g=v-co;
   const nE=[...new Set(L.map(c=>c.esc))].length, multi=L.some(c=>L.some(d=>d.sis===c.sis&&d.talla!==c.talla));
@@ -685,7 +708,7 @@ function kpis(L){
   const K=[
     [CM?'Utilidad meta 2027':'Utilidad (venta total − costo total)',monM(g),`<span class="chg">${fmt(g/v*100,1)}%</span> de la venta${nota}`+VS(`Actual ${monM(gA)} · <b style="color:${dG>=0?'#2F7D4F':'#B23B33'}">${dG>=0?'+':'−'}${monM(Math.abs(dG))}</b> con la meta`),'$',g>=0?'feat':'feat neg'],
     ['Venta total',monM(v),`Precio de venta $${fmt(v/kg,2)}/kg`+VS('Igual en el proyecto actual y en la meta'),'⬈'],
-    [CM?'Costo total meta 2027':'Costo total de producción',monM(co),`<span class="chg b">$${fmt(co/kg,2)}/kg</span> · alimento ${monM(ca)} (${fmt(ca/co*100,0)}%)`+VS(`Actual ${monM(coA)} ($${fmt(coA/kg,2)}/kg) · <b style="color:#2F7D4F">−${monM(Math.abs(coA-co))}</b>`),'▾'],
+    [CM?'Costo total meta 2027':'Costo total de producción',monM(co),`<span class="chg b">$${fmt(co/kg,2)}/kg</span> · alimento ${monM(ca)} (${fmt(ca/co*100,0)}%)`+VS(`Actual ${monM(coA)} ($${fmt(coA/kg,2)}/kg) · <b style="color:${co<=coA?'#2F7D4F':'#B23B33'}">${co<=coA?'−':'+'}${monM(Math.abs(coA-co))}</b> ${co<=coA?'menos':'más'} con la meta`),'▾'],
     [CM?'Utilidad por ha meta 2027':'Utilidad por ha',mon(g/ha),(multi?prom:`año completo · ${fmt(ha)} ha`)+VS(`Actual ${mon(gA/ha)} · <b style="color:${dG>=0?'#2F7D4F':'#B23B33'}">${dG>=0?'+':'−'}${mon(Math.abs(dG/ha))}</b>/ha con la meta`),'◎'],
     ['Producción',fmt(kg/1000,0)+' t',`${fmt(kg/ha,0)} kg/ha/año${multi?' (promedio)':''}`,'▣'],
     ['Alimento',fmt(al/1000,0)+' t',`<span class="chg ${+(al/kg).toFixed(2)<=+(L.reduce((a,c)=>a+META[c.esc]*c.kg,0)/kg).toFixed(2)?'g':'w'}">FCA ${fmt(al/kg,2)}</span> · meta ${fmt(L.reduce((a,c)=>a+META[c.esc]*c.kg,0)/kg,2)}`,'◍'],
@@ -693,6 +716,23 @@ function kpis(L){
     ['Ciclos',L.length,`${[...new Set(L.map(c=>c.esc))].length} escenario(s)`,'#']];
   $('kpis').innerHTML=K.map(([l,v,s,i,f])=>`<div class="kpi glass ${f||''}"><div class="ic">${i}</div><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
 }
+
+function kpisAlt(L,tl){
+  const CM=SCEN==='cmp',sc=SCEN==='act'?'Proyecto actual':'Meta 2027',ha0=HAof(L.filter(c=>c.talla===tl[0]));
+  const P=tl.map(t=>{const S=L.filter(c=>c.talla===t),s=k=>S.reduce((a,c)=>a+c[k],0),ha=HAof(S),v=s('venta'),co=s('costo'),coA=s('costoA'),kg=s('kg');
+    return {t,ha,v,co,g:v-co,gA:v-coA,kg,al:s('al'),n:S.length};}).sort((a,b)=>b.g-a.g);
+  const sn=SITE==='all'?'Santa Fe + Owen':SITEN[SITE],sis=fS==='all'?'ambos sistemas':fS==='semi'?'semitecnificado':'tecnificado';
+  const row=(l,v)=>`<div class="ar"><span>${l}</span><b>${v}</b></div>`;
+  $('kpis').classList.add('alt');
+  $('kpis').innerHTML=`<div class="altn"><b>Todas las tallas:</b> son ${P.length} proyectos alternativos sobre las mismas ${fmt(ha0)} ha (${sn}, ${sis}). Solo se hace uno, por eso no se suman. Elige una talla para ver todo el index de ese proyecto.</div>`+
+   P.map((o,i)=>{const d=o.g-o.gA;return `<div class="kpi glass altc ${i===0?'best':''}">
+    <div class="ah"><span class="tg">${o.t} g</span><span class="rk">${i===0?'Mejor utilidad':(i+1)+'.º'}</span></div>
+    <div class="l">Utilidad ${CM?'meta 2027':sc.toLowerCase()}</div><div class="v" style="${o.g<0?'color:#B23B33':''}">${monM(o.g)}</div>
+    <div class="s">${CM?`Actual ${monM(o.gA)} · <b style="color:${d>=0?'#2F7D4F':'#B23B33'}">${d>=0?'+':'−'}${monM(Math.abs(d)).replace('−','')}</b> con la meta`:`${fmt(o.g/o.v*100,1)}% de la venta · ${o.n} ciclos`}</div>
+    <div class="arl">${row('Venta',monM(o.v))}${row(CM?'Costo meta':'Costo',monM(o.co)+' · $'+fmt(o.co/o.kg,2)+'/kg')}${row('Utilidad / ha',mon(o.g/o.ha))}${row('Producción',fmt(o.kg/1000,0)+' t')}${row('kg/ha/año · FCA',fmt(o.kg/o.ha,0)+' · '+fmt(o.al/o.kg,2))}</div>
+    <button class="btn-dark altb" data-t="${o.t}">Ver este proyecto</button></div>`;}).join('')+
+   `<div class="altf">${fmt(ha0)} ha · ${sis} · ordenado de mayor a menor utilidad · las tablas de abajo sí listan los ${P.length} proyectos (cada renglón dice su talla)</div>`;
+  $('kpis').querySelectorAll('.altb').forEach(b=>b.onclick=()=>{fT=b.dataset.t;render();});}
 
 const PM='',KHA='<span class="pm">kg/ha/año</span>';
 function ISOW(f){const d=new Date(f+'T12:00:00Z'),dw=(d.getUTCDay()+6)%7,th=new Date(d);th.setUTCDate(d.getUTCDate()-dw+3);const y=th.getUTCFullYear(),j4=new Date(Date.UTC(y,0,4)),w=1+Math.round(((th-j4)/864e5-3+((j4.getUTCDay()+6)%7))/7);const mo=new Date(d);mo.setUTCDate(d.getUTCDate()-dw);const su=new Date(mo);su.setUTCDate(mo.getUTCDate()+6);return {w,y,mon:mo.toISOString().slice(0,10),sun:su.toISOString().slice(0,10)};}
@@ -1149,7 +1189,13 @@ function pcBuild(){
   h+='</tbody></table></div><div id="pcN18" style="display:none"></div><div id="pcN20" style="display:none"></div><div id="pcN25" style="display:none"></div><div class="pc-h" id="pcFoot" style="margin:8px 0 0"></div>';
   $('pcTiers').innerHTML=h;
   $('pcLvUsd').value=PRC.lvUsd;$('pcTc').value=PRC.tc;$('pcPrefIn').value=PRC.pref;
-  document.querySelectorAll('#precios input').forEach(inp=>inp.oninput=()=>{const v=parseFloat(inp.value);if(!(v>=0))return;const k=inp.dataset.k;
+  document.querySelectorAll('#precios input').forEach(inp=>inp.oninput=()=>{const v=parseFloat(inp.value),k=inp.dataset.k;
+    const bad=m=>{inp.classList.add('bad');inp.title=m;};inp.classList.remove('bad');inp.title='';
+    if(!(v>=0)||inp.value===''){bad('Escribe un número mayor o igual a 0');return;}
+    const isC=k==='ck'||k==='cms'||k==='cmt';
+    if(isC){const mn=FRREF[inp.dataset.t]*PRC.pref;if(v<mn){bad(`Mínimo $${fmt(mn,2)}/kg: es solo el alimento (FCA ${fmt(FRREF[inp.dataset.t],2)} × $${fmt(PRC.pref,2)}). El costo no puede ser menor.`);return;}}
+    if(k==='pref'){const all=[];[18,20,25].forEach(t=>{all.push([t,PRC.ck[t]]);['semi','tec'].forEach(sx=>all.push([t,PRC.cm[sx][t]]));});const x=all.find(([t,c])=>FRREF[t]*v>c);if(x){bad(`Con alimento a $${fmt(v,2)} el alimento de ${x[0]} g (${fmt(FRREF[x[0]]*v,2)}/kg) supera un costo de $${fmt(x[1],2)}/kg. Sube ese costo primero.`);return;}}
+    if((k==='fr')&&!(v>0)){bad('El FCA debe ser mayor a 0');return;}
     if(k==='t'){PRC.tiers[+inp.dataset.i][1]=v;}
     else if(k==='gr'){PRC.gr=v;}
     else if(k==='lvUsd'||k==='tc'||k==='pref'){PRC[k]=v;if(k==='pref')$('pcPref').textContent=fmt(v,2);}
@@ -1173,7 +1219,7 @@ function pcNotes(){
   const ch=JSON.stringify(PRC)!==JSON.stringify(PDEF);
   $('pcInfo').textContent=(ch?'Hay valores cambiados (en amarillo). ':'')+'Valores iniciales: precio base 42 / 46 / 49 / 52 / 55 / 60 / 62 (moda de ventas 2026, junio–septiembre) + $1 por gramo; costo proyecto actual $66 / $68 / $73; costo proyecto meta semi $53 / $55 / $57 y tec $50 / $52 / $54; todos con alimento a $20.50.'+(ch?' Usa ↺ Restablecer para regresar.':'');
   if($('tblVsub'))$('tblVsub').textContent='Precio = precio base del rango + $'+fmt(PRC.gr,2)+' × peso (g). Bases: '+PRC.tiers.map((t,k)=>`${k===0?'menos de 14 g':t[0]+' g'} $${fmt(t[1],t[1]%1?1:0)}`).join(' · ')+'. Costo de cada evento: alimento que le asigna la corrida + larva por número de camarones + resto por biomasa-días (pasa el mouse sobre el costo para ver el desglose).';}
-$('pcReset').onclick=()=>{PRC=JSON.parse(JSON.stringify(PDEF));savePRC();pcBuild();render();};
+$('pcReset').onclick=()=>{PRC=JSON.parse(JSON.stringify(PDEF));savePRC();PAV=PDEF.pref;const i=$('pAlim');i.value=PDEF.pref.toFixed(2);i.classList.remove('bad');i.title='';pcBuild();render();};
 
 
 // ===== carga de corridas desde Excel =====
@@ -1324,7 +1370,34 @@ function cpCalc(L,which){const mo=f=>new Date(f+'T12:00:00').getMonth(),z=()=>Ar
   L.forEach(c=>{const pa=PA();c.weeks.forEach(w=>R.alim[mo(w.f)]+=w.al*pa);const lt=c.sem/1000*LARVA();R.larva[mo(c.weeks[0].f)]+=lt;
     c.ev.forEach(e=>{const m=mo(e.f);V[m]+=e.v;if(e.t==='Cosecha final'){VC[m]+=e.v;KC[m]+=e.kg;}else{VP[m]+=e.v;KP[m]+=e.kg;}});});
   return {R,V,VP,VC,KP,KC};}
+function dona(L){
+  const s=k=>L.reduce((a,c)=>a+c[k],0),kg=s('kg'),co=s('costo'),coA=s('costoA'),ca=s('calim'),lar=L.reduce((a,c)=>a+c.sem/1000*LARVA(),0),CM=SCEN==='cmp';
+  if(!(kg>0&&co>0)){$('cpDona').innerHTML='';return;}
+  const caA=CM?L.reduce((a,c)=>a+(c.calimA!=null?c.calimA:c.calim),0):ca;
+  const R=[['Alimento','corridas × $'+fmt(PA(),2)+'/kg',ca,'#1F7A65',caA],['Larva','millares sembrados × precio',lar,'#2F6FAF',lar],['Nómina, energía y demás','resto del costo de producción, sin desglose',co-ca-lar,'#A9A9A9',coA-caA-lar]];
+  let acc=0;const grad=R.map(r=>{const a=acc/co*100;acc+=r[2];return `${r[3]} ${a.toFixed(2)}% ${(acc/co*100).toFixed(2)}%`;}).join(',');
+  const big=R.reduce((m,r)=>r[2]>m[2]?r:m,R[0]);
+  const sis=fS==='all'?'ambos sistemas':fS==='semi'?'semitecnificado':'tecnificado',tal=L.length?[...new Set(L.map(c=>c.talla))].map(t=>t+' g').join(' + '):'';
+  const sc=SCEN==='act'?'proyecto actual':'meta 2027';
+  $('cpDona').innerHTML=`<div class="cpdh"><span style="font-size:12.5px;font-weight:700;color:var(--ink2)">${SITEN[SITE]} · ${sis} · ${tal} · ${sc} · ${fmt(kg/1000,0)} t</span></div>
+   <div class="cpdb"><div class="dn" style="background:conic-gradient(${grad})" title="${R.map(r=>r[0]+': '+fmt(r[2]/co*100,1)+'%').join(' · ')}"><div><b>$${fmt(co/kg,2)}</b><small>costo/kg</small></div></div>
+    <div class="dl">${R.map(r=>`<div><span><i style="background:${r[3]}"></i>${r[0]}</span><b>${fmt(r[2]/co*100,1)}%</b></div>`).join('')}
+     <p>Donde más se carga: <b>${big[0].toLowerCase()}</b>, $${fmt(big[2]/kg,2)} de cada $${fmt(co/kg,2)} por kg.</p></div>
+    <table class="dt"><thead><tr><th>Concepto</th><th>Costo total</th><th>Costo/kg</th><th>%</th>${CM?'<th>Actual $/kg</th>':''}</tr></thead><tbody>
+     ${R.map(r=>`<tr><td><i style="background:${r[3]}"></i>${r[0]}<small>${r[1]}</small></td><td>${monM(r[2])}</td><td>$${fmt(r[2]/kg,2)}</td><td>${fmt(r[2]/co*100,1)}%</td>${CM?`<td>$${fmt(r[4]/kg,2)}</td>`:''}</tr>`).join('')}
+     <tr class="tt"><td>Total</td><td>${monM(co)}</td><td>$${fmt(co/kg,2)}</td><td>100%</td>${CM?`<td>$${fmt(coA/kg,2)}</td>`:''}</tr></tbody></table></div>`;}
+
+let CPT=null;
 function concepts(L){
+  const tl=[...new Set(L.map(c=>c.talla))],alt=fT==='all'&&tl.length>1;
+  ['cpAltL','cpAlt','cpAltN'].forEach(i=>$(i).style.display=alt?'':'none');
+  if(alt){const P=tl.map(t=>{const S=L.filter(c=>c.talla===t);return {t,g:S.reduce((a,c)=>a+c.venta-c.costo,0)};}).sort((a,b)=>b.g-a.g);
+    if(!tl.includes(CPT))CPT=P[0].t;
+    $('cpAlt').innerHTML=P.map((o,i)=>`<button class="${o.t==CPT?'on':''}" data-t="${o.t}">${o.t} g${i===0?' ★':''}</button>`).join('');
+    $('cpAlt').querySelectorAll('button').forEach(b=>b.onclick=()=>{CPT=+b.dataset.t;concepts(sel());});
+    $('cpAltN').innerHTML=`<b>Todas las tallas:</b> el desglose muestra un proyecto a la vez (los ${P.length} son alternativos sobre las mismas hectáreas, no se suman). Viendo <b>${CPT} g</b>${CPT==P[0].t?' (mejor utilidad, ★)':''}. Cambia con "Ver proyecto".`;
+    L=L.filter(c=>c.talla==CPT);}
+  try{dona(L);}catch(e){console.error(e);}
   const A=cpCalc(L,SCEN==='act'?'act':'meta'),B=null;
   const ms=[...Array(12).keys()].filter(m=>CPS.some(([k])=>A.R[k][m]>1)||A.V[m]>1);const m0=Math.min(...ms),m1=Math.max(...ms),M=[];for(let m=m0;m<=m1;m++)M.push(m);
   const tot=k=>M.reduce((a,m)=>a+A.R[k][m],0),T=CPS.reduce((a,[k])=>a+tot(k),0),mt=m=>CPS.reduce((a,[k])=>a+A.R[k][m],0);
@@ -1334,15 +1407,16 @@ function concepts(L){
   $('cpSite').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=document.querySelector(`#fSite button[data-k="${b.dataset.k}"]`);if(t)t.click();});
   $('cpTal').innerHTML=[['all','Todas'],['25','25 g'],['20','20 g'],['18','18 g']].map(([k,t])=>`<button class="${fT==k?'on':''}" data-k="${k}">${t}</button>`).join('');
   $('cpTal').querySelectorAll('button').forEach(b=>b.onclick=()=>{fT=b.dataset.k;render();});
+  const CT0=L.reduce((a,c)=>a+c.costo,0)||1;
   $('cpCards').innerHTML=CPS.map(([k,l,col])=>{const t=tot(k),vals=M.map(m=>A.R[k][m]),mx=Math.max(...vals),im=vals.indexOf(mx);
     const ta=B?M.reduce((x,m)=>x+B.R[k][m],0):0;
-    return `<div class="cpc" style="--cc:${col}"><div class="t" title="${l}">${l}</div><div class="p">${fmt(t/T*100,1)}%<small>${monM(t)}</small></div><div class="pk">${mx>0?MES[M[im]].replace(/^./,x=>x.toUpperCase())+' '+monM(mx):''}</div>
+    return `<div class="cpc" style="--cc:${col}"><div class="t" title="${l}">${l}</div><div class="p">${fmt(t/CT0*100,1)}%<small>${monM(t)} · del costo total</small></div><div class="pk">${mx>0?MES[M[im]].replace(/^./,x=>x.toUpperCase())+' '+monM(mx):''}</div>
       <div class="sp">${vals.map((v,i)=>`<i class="${i===im?'mx':''}" style="height:${mx?Math.max(3,v/mx*100):3}%" title="${MES[M[i]]}: ${monM(v)}"></i>`).join('')}</div><div class="ml">${M.map(m=>`<span>${MES[m][0].toUpperCase()}</span>`).join('')}</div>
       <div class="ft">${B?(Math.abs(ta-t)<5e4?`Igual en el proyecto actual y en la meta`:`Actual <b>${monM(ta)}</b> · ${ta-t>=0?'meta −':'meta +'}${monM(Math.abs(ta-t)).replace('−','')}`):`<b>$${fmt(t/L.reduce((a,c)=>a+c.kg,0),2)}</b>/kg producido`}</div></div>`;}).join('');
   const kg=L.reduce((a,c)=>a+c.kg,0),V=M.reduce((a,m)=>a+A.V[m],0);
   const CT=L.reduce((a,c)=>a+(SCEN==='act'?c.costoA:c.costo),0);
-  $('cpSub').innerHTML=`${SITEN[SITE]}${SITE==='all'?' (Owen '+owSis()+')':''} · ${fT==='all'?'todas las tallas (se suman alternativas: elige una talla para ver un proyecto)':fT+' g'} · cómo se va gastando mes a mes antes de vender · alimento + larva ${monM(T)} ($${fmt(T/kg,2)}/kg), ${fmt(T/CT*100,0)}% del costo de producción · venta ${monM(V)} · igual en el proyecto actual y en la meta`;
-  $('cpFoot').innerHTML='Solo los conceptos que el index calcula con datos: <b>Alimento</b> = lo que comen los estanques cada semana (corridas) × precio del alimento. <b>Larva</b> = millares sembrados × precio, en el mes de la siembra. No incluye nómina, energía, diésel ni otros gastos porque no hay datos de esos conceptos para 2027 (el costo de producción completo sí está en las tablas y tarjetas). Las líneas son el alimento + larva acumulado y la venta acumulada (eje derecho).';
+  $('cpSub').innerHTML='En qué se va el costo de producción del proyecto, por concepto.';
+  $('cpFoot').innerHTML='<b>Alimento</b> = lo que comen los estanques cada semana (corridas) × precio del alimento. <b>Larva</b> = millares sembrados × precio. <b>Nómina, energía y demás</b> = lo que queda del costo de producción ($/kg editable en Precios y costos) después de alimento y larva; no hay datos para separarlo en nómina, energía, diésel, etc.';
   const lab=M.map(m=>MES[m].replace(/^./,x=>x.toUpperCase()));let ca=0,va=0,cb=0;
   const ds=CPS.map(([k,l,col])=>({label:l,data:M.map(m=>+(A.R[k][m]/1e6).toFixed(3)),backgroundColor:col,stack:'s',order:2,borderRadius:2}));
   ds.push({type:'line',label:'Alimento + larva acumulado',data:M.map(m=>+((ca+=mt(m))/1e6).toFixed(3)),borderColor:'#8E3B2A',backgroundColor:'#8E3B2A',borderWidth:2.5,tension:.3,pointRadius:3,yAxisID:'y1',order:0});
@@ -1353,7 +1427,7 @@ function concepts(L){
   const cfg=base('bar',{labels:lab,datasets:ds});cfg.options.scales.x.stacked=true;cfg.options.scales.y.stacked=true;
   cfg.options.scales.y1={position:'right',beginAtZero:true,grid:{display:false},border:{display:false},ticks:{color:css('--tick'),font:{size:10}}};cfg.options.plugins.segPct={on:true};cfg.options.plugins.hovBand={on:true};
   if(CH.c12){CH.c12.destroy();delete CH.c12;}
-  draw('c12',cfg);}
+  if($('c12'))draw('c12',cfg);}
 Chart.register({id:'hovBand',beforeDatasetsDraw(ch,a,o){if(!o||!o.on)return;const act=ch.getActiveElements();if(!act.length)return;const i=act[0].index,xs=ch.scales.x,ca=ch.chartArea;
   const w=xs.width/Math.max(1,ch.data.labels.length),x=xs.getPixelForValue(i);const cx=ch.ctx;cx.save();cx.fillStyle=isNavy()?'rgba(255,255,255,.07)':'rgba(23,24,26,.06)';
   cx.beginPath();cx.roundRect?cx.roundRect(x-w/2+3,ca.top,w-6,ca.bottom-ca.top,10):cx.rect(x-w/2+3,ca.top,w-6,ca.bottom-ca.top);cx.fill();cx.restore();}});
@@ -1396,7 +1470,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.big');if(!b)ret
   else{$('mTool').style.display='none';$('mb').innerHTML=`<div class="tw" style="max-height:none;overflow:auto;height:100%">${$(b.dataset.t).innerHTML}</div>`;$('modal').classList.add('on','wide');}});
 const closeM=()=>{$('modal').classList.remove('wide');$('tt').style.opacity=0;$('modal').classList.remove('on');if(MCH){MCH.destroy();MCH=null;}};
 $('mc').onclick=closeM;$('modal').onclick=e=>{if(e.target.id==='modal')closeM();};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
-$('pAlim').oninput=render;
+$('pAlim').oninput=()=>{const i=$('pAlim'),v=parseFloat(i.value),ok=v>0&&v<200;i.classList.toggle('bad',!ok);i.title=ok?'':'El precio del alimento debe ser mayor a $0';if(!ok)return;PAV=v;render();};
 $('toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 // CSV
 $('csv').onclick=()=>{const L=sel();const H=['Escenario','Tipo ciclo','Sistema','Densidad org/m2','Fecha siembra','Fecha cosecha','Semanas','Dias cultivo','Organismos sembrados (larva)','Organismos cosechados','Peso g','Increm sem g','% sobrev','Org/m2','Biomasa kg','Biomasa kg/ha','Alimento kg','FCA','Costo alimento $','Costo total $','Costo total por kg $/kg','Venta total $','Precio de venta por kg $/kg','Utilidad $','Utilidad por kg $/kg','Utilidad por ha $/ha'];
