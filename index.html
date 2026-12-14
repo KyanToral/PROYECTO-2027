@@ -455,6 +455,8 @@ html[data-theme="navy"] .dn>div{background:#1b2a40}.dn b{font:800 21px Inter}.dn
 .cmc{font-weight:800;color:#1F7A5C}
 @media(max-width:1000px){.dgrid{grid-template-columns:1fr}.dright{border-left:0;padding-left:0}}
 @media(max-width:640px){.dleft{grid-template-columns:1fr}}
+.edc{display:block;margin:6px auto 0;width:max-content;font-size:11px;font-weight:800;color:#fff;background:#1F7A5C;padding:4px 10px;border-radius:999px;text-decoration:none;cursor:pointer}.edc:hover{background:#17624A}
+.dright.flash{animation:fl 1.8s}@keyframes fl{0%,60%{background:rgba(47,156,126,.18);border-radius:10px}100%{background:transparent}}
 </style>
 </head>
 <body>
@@ -615,12 +617,12 @@ const siteOK=c=>SITE!=='all'||c.site!=='ow'||c.sis===owSis();
 const HAof=L=>Object.values(L.reduce((m,c)=>(m[(c.site||'')+c.esc]=c.ha,m),{})).reduce((a,b)=>a+b,0);
 const NCs=(L,s)=>new Set(L.filter(c=>c.sis===s).map(c=>c.cic)).size;
 const GCL=()=>SITE==='all'?'Santa Fe + Owen '+(owSis()==='semi'?'semi (E1)':'tec (E2)'):'granja completa (500 ha + 100 ha)';
-const PDEF={tiers:[[0,42],[14,46],[17,49],[19,52],[22,55],[26,60],[29,62]],gr:1,ck:{18:66,20:68,25:73},cm:{semi:{18:53,20:55,25:57},tec:{18:50,20:52,25:54}},fr:{18:1.50,20:1.55,25:1.70},pref:20.50,lvUsd:6.5,tc:18.4,lref:119.6,oc:{semi:[3.5,2.5,0.5,1.8,1.2,1.39],tec:[3.5,2.5,0.5,1.8,1.2,1.39]},v2:1,v3:1,v5:1,v6:1};
+const PDEF={tiers:[[0,42],[14,46],[17,49],[19,52],[22,55],[26,60],[29,62]],gr:1,ck:{18:66,20:68,25:73},cm:{semi:{18:53,20:55,25:57},tec:{18:50,20:52,25:54}},fr:{18:1.50,20:1.55,25:1.70},pref:20.50,lvUsd:6.5,tc:18.4,lref:119.6,oc:{semi:[3.5,2.5,0.5,1.8,1.2,1.39],tec:[2.52,1.80,0.36,1.29,0.86,1.00]},v2:1,v3:1,v5:1,v6:1,v7:1};
 const LARVA=()=>(PRC.lvUsd||0)*(PRC.tc||0);
 const TI={18:2,20:3,25:4};
 const TLAB=['Menos de 14 g','14 a 16.9 g','17 a 18.9 g','19 a 21.9 g','22 a 25.9 g','26 a 28.9 g','29 g o más'];
 let PRC=JSON.parse(JSON.stringify(PDEF));
-try{const x=JSON.parse(localStorage.getItem('p27-precios')||'null');if(x&&Array.isArray(x.tiers)&&x.tiers.length===7&&x.ck&&x.fr){if(!(x.lvUsd>=0))x.lvUsd=6.5;if(!(x.tc>0))x.tc=18.4;if(!(x.lref>0))x.lref=119.6;delete x.larva;if(!x.v2){x.pref=PDEF.pref;x.v2=1;}if(!x.v3){x.tiers=JSON.parse(JSON.stringify(PDEF.tiers));x.gr=PDEF.gr;x.v3=1;}if(!(x.gr>=0))x.gr=1;if(!x.cm||!x.cm.semi||!x.cm.tec||!x.v5){x.cm=JSON.parse(JSON.stringify(PDEF.cm));x.v5=1;}if(!x.v6||!x.oc||!x.oc.semi||!x.oc.tec){x.oc=JSON.parse(JSON.stringify(PDEF.oc));x.v6=1;}PRC=x;}}catch(e){}
+try{const x=JSON.parse(localStorage.getItem('p27-precios')||'null');if(x&&Array.isArray(x.tiers)&&x.tiers.length===7&&x.ck&&x.fr){if(!(x.lvUsd>=0))x.lvUsd=6.5;if(!(x.tc>0))x.tc=18.4;if(!(x.lref>0))x.lref=119.6;delete x.larva;if(!x.v2){x.pref=PDEF.pref;x.v2=1;}if(!x.v3){x.tiers=JSON.parse(JSON.stringify(PDEF.tiers));x.gr=PDEF.gr;x.v3=1;}if(!(x.gr>=0))x.gr=1;if(!x.cm||!x.cm.semi||!x.cm.tec||!x.v5){x.cm=JSON.parse(JSON.stringify(PDEF.cm));x.v5=1;}if(!x.v6||!x.oc||!x.oc.semi||!x.oc.tec){x.oc=JSON.parse(JSON.stringify(PDEF.oc));x.v6=1;}if(!x.v7){if(JSON.stringify(x.oc.tec)===JSON.stringify([3.5,2.5,0.5,1.8,1.2,1.39]))x.oc.tec=PDEF.oc.tec.slice();x.v7=1;}PRC=x;}}catch(e){}
 const savePRC=()=>{try{localStorage.setItem('p27-precios',JSON.stringify(PRC));}catch(e){}};
 const baseOf=p=>{let v=PRC.tiers[0][1];for(const [d,pr] of PRC.tiers) if(p>=d) v=pr;return v;};const price=p=>baseOf(p)+(PRC.gr||0)*p;
 const CSC=()=>SCEN==='act'?'act':'meta';
@@ -1208,7 +1210,7 @@ function pcBuild(){
   $('pcPref').textContent=fmt(PRC.pref,2);
   const PJ={2:18,3:20,4:25};
   let h=`<label class="pc-gr"><span>Pesos por gramo ($/kg por cada g de peso)<small style="display:block">Precio = precio base + este valor × peso. Pon 0 para cobrar solo el precio base.</small></span><input type="number" step="0.1" min="0" data-k="gr" id="pcGr" value="${PRC.gr}"></label>`;
-  h+=`<div class="tw"><table class="pctb"><thead><tr><th>Rango de talla</th><th>Precio base<br>$/kg</th><th title="Precio de venta (base + gramo) al peso más chico y al más grande del rango">Precio de venta en el rango<br>(peso más chico · más grande)</th><th>Proyecto</th><th>Venta a la talla<br>$/kg</th><th class="c-act">Costo proyecto<br>actual $/kg</th><th class="c-meta">Costo meta semi<br>$/kg (calculado)</th><th class="c-meta">Costo meta tec<br>$/kg (calculado)</th><th title="FCA con el que produce el proyecto. Si lo subes se gasta más alimento y sube el costo.">FCA del<br>proyecto</th><th class="c-act">Utilidad/kg<br>actual</th><th class="c-meta">Utilidad/kg meta<br>semi · tec</th></tr></thead><tbody>`;
+  h+=`<div class="tw"><table class="pctb"><thead><tr><th>Rango de talla</th><th>Precio base<br>$/kg</th><th title="Precio de venta (base + gramo) al peso más chico y al más grande del rango">Precio de venta en el rango<br>(peso más chico · más grande)</th><th>Proyecto</th><th>Venta a la talla<br>$/kg</th><th class="c-act">Costo proyecto<br>actual $/kg</th><th class="c-meta">Costo meta semi<br>$/kg (calculado)</th><th class="c-meta">Costo meta tec<br>$/kg (calculado)<a class="edc" href="#conceptos" onclick="event.preventDefault();goConc()">Editar conceptos →</a></th><th title="FCA con el que produce el proyecto. Si lo subes se gasta más alimento y sube el costo.">FCA del<br>proyecto</th><th class="c-act">Utilidad/kg<br>actual</th><th class="c-meta">Utilidad/kg meta<br>semi · tec</th></tr></thead><tbody>`;
   PRC.tiers.forEach((t,i)=>{const p=PJ[i];
     h+=`<tr><td>${TLAB[i]}</td><td><input type="number" step="0.5" min="0" data-k="t" data-i="${i}" value="${t[1]}"></td><td class="ex" id="pcEx${i}"></td>`;
     if(p)h+=`<td class="pj">${p} g</td><td class="vv" id="pcV${p}"></td><td class="c-act"><input type="number" step="0.5" min="0" data-k="ck" data-t="${p}" value="${PRC.ck[p]}"></td><td class="c-meta cmc" id="pcCS${p}" title="Calculado: alimento + larva del proyecto + conceptos (Desglose de costos)"></td><td class="c-meta cmc" id="pcCT${p}" title="Calculado: alimento + larva del proyecto + conceptos (Desglose de costos)"></td><td><input type="number" step="0.01" min="0" data-k="fr" data-t="${p}" value="${PRC.fr[p]}"></td><td class="c-act uu" id="pcUA${p}"></td><td class="c-meta uu" id="pcUM${p}"></td>`;
@@ -1400,6 +1402,7 @@ function cpCalc(L,which){const mo=f=>new Date(f+'T12:00:00').getMonth(),z=()=>Ar
     c.ev.forEach(e=>{const m=mo(e.f);V[m]+=e.v;if(e.t==='Cosecha final'){VC[m]+=e.v;KC[m]+=e.kg;}else{VP[m]+=e.v;KP[m]+=e.kg;}});});
   return {R,V,VP,VC,KP,KC};}
 let DHOV=null;
+function goConc(){const d=$('cpDona');if(!d)return;d.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{const r=d.querySelector('.dright');if(r){r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800);const i=r.querySelector('input');if(i)i.focus({preventScroll:true});}},500);}
 function dona(L){
   const s=k=>L.reduce((a,c)=>a+c[k],0),kg=s('kg'),co=s('costo'),coA=s('costoA'),ca=s('calim'),lar=L.reduce((a,c)=>a+c.sem/1000*LARVA(),0),CM=SCEN==='cmp',ACT=SCEN==='act';
   if(!(kg>0&&co>0)){$('cpDona').innerHTML='';return;}
