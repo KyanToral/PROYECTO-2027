@@ -433,6 +433,28 @@ html[data-theme="navy"] .dn>div{background:#1b2a40}.dn b{font:800 21px Inter}.dn
 .dt{width:100%;border-collapse:collapse;font-size:12.5px}.dt th{text-align:right;font-size:11px;color:var(--muted);font-weight:700;padding:5px 6px;border-bottom:1px solid var(--edge2)}.dt th:first-child,.dt td:first-child{text-align:left}
 .dt td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--edge2);white-space:nowrap}.dt td small{display:block;font-size:10.5px;color:var(--muted);margin-left:18px;white-space:normal}.dt tr.tt td{font-weight:800;border-bottom:0}
 @media(max-width:1000px){.cpdb{grid-template-columns:150px 1fr}.dt{grid-column:1/-1}}
+#cpDona{border-radius:18px;padding:12px 16px;margin:0 0 10px}
+.dctx{font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:10px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:16px}
+.dleft{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.dwrap{position:relative;width:150px;height:150px}.dsvg{width:150px;height:150px}.dsvg circle[data-i]{cursor:pointer;transition:stroke-width .15s}
+.dcen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.dcen span{font-size:11px;color:var(--muted)}.dcen b{font:800 21px Inter;line-height:1.2}
+.dr{padding:2px 6px;border-radius:6px;cursor:default}.dr.hv{background:var(--glass3)}
+.drh{display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:1.45}.drh i,.oct i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.drh small{font-size:10.5px;color:var(--muted);margin-left:6px}.drh b{font-weight:800}
+.drb{height:6px;background:var(--edge2);border-radius:3px;margin:2px 0 3px}.drb div{height:6px;border-radius:3px;min-width:4px}
+.dright{border-left:1px solid var(--edge2);padding-left:14px}.dh{font-size:12px;font-weight:800;margin-bottom:3px}
+.oct{width:100%;border-collapse:collapse;font-size:12.5px}.oct th{font-size:11px;color:var(--muted);font-weight:700;text-align:right;padding:2px}
+.oct td{padding:3px 2px;border-bottom:1px solid var(--edge2);text-align:right;white-space:nowrap}.oct td:first-child{text-align:left}
+.oct input{width:62px;height:28px;text-align:right;font-size:14px;font-weight:700;padding:0 6px}
+.oct tr.sm td{font-weight:800;font-size:13.5px;border-bottom:0}.oct.pr td{font-size:14px;font-weight:700}.oct.pr tr.on td{background:var(--glass3)}
+.oct.pr small{display:block;font-size:10.5px;font-weight:700}.oct .pos{color:#2F7D4F}.oct .neg{color:#B23B33}
+.dn2{font-size:11px;color:var(--muted);line-height:1.4;margin-top:6px}
+.dtot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-top:1px solid var(--edge2);margin-top:8px;padding-top:8px;font-size:13.5px;font-weight:800}.dtot small{font-weight:600;font-size:12px;color:var(--muted)}.dtot .pos{color:#2F7D4F}.dtot .neg{color:#B23B33}
+.cmc{font-weight:800;color:#1F7A5C}
+@media(max-width:1000px){.dgrid{grid-template-columns:1fr}.dright{border-left:0;padding-left:0}}
+@media(max-width:640px){.dleft{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -524,7 +546,7 @@ html[data-theme="navy"] .dn>div{background:#1b2a40}.dn b{font:800 21px Inter}.dn
 
   <div class="card glass" id="conceptos" style="scroll-margin-top:90px"><h3>Desglose del costo de producción</h3><div class="sub" id="cpSub"></div>
    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:2px 0 10px"><span style="font-size:11.5px;color:var(--muted);font-weight:700">Sitio</span><div class="seg" id="cpSite"></div><span style="font-size:11.5px;color:var(--muted);font-weight:700">Proyecto</span><div class="seg" id="cpTal"></div><span id="cpAltL" style="font-size:11.5px;color:var(--muted);font-weight:700;display:none">Ver proyecto</span><div class="seg" id="cpAlt" style="display:none"></div></div><div class="altn" id="cpAltN" style="display:none;margin:0 0 10px"></div>
-   <div class="cpd glass" id="cpDona"></div>
+   <button class="big" data-t="cpDona">⤢ Ver en grande</button><div class="cpd glass" id="cpDona"></div>
    <div class="cpCards" id="cpCards" style="display:none"></div>
    <div style="font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5" id="cpFoot"></div></div>
   <div class="card glass" id="ventas"><h3>Ventas por evento</h3><div class="sub" id="tblVsub"></div>
@@ -533,7 +555,7 @@ html[data-theme="navy"] .dn>div{background:#1b2a40}.dn b{font:800 21px Inter}.dn
   <div class="card glass" id="ventasMes"><h3>Ventas por mes</h3><div class="sub">Podas, cosechas, kilos, venta, costo, resultado del mes y acumulado del año · se mueve con los filtros y con Precios y costos · pasa el mouse sobre el importe o el costo para ver qué se vendió ese mes</div>
   <button class="big" data-t="tblM">⤢ Ver en grande</button><div class="tw" id="tblM"></div></div>
 
-  <div class="card glass" id="calendario"><h3>Calendario por semana</h3><div class="sub">Qué se siembra, se poda y se cosecha cada semana del año (semana ISO, lunes a domingo), con kilos e importe de venta · para planear planta y cosechadoras</div>
+  <div class="card glass" id="calendario" style="display:none!important"><h3>Calendario por semana</h3><div class="sub">Qué se siembra, se poda y se cosecha cada semana del año (semana ISO, lunes a domingo), con kilos e importe de venta · para planear planta y cosechadoras</div>
   <button class="big" data-t="tblW">⤢ Ver en grande</button><div class="tw" id="tblW"></div></div>
 
   <div class="card glass" id="temperatura" style="scroll-margin-top:90px"><h3>Temperatura esperada 2027</h3><div class="sub">°C por semana · negra = 2027 esperado · naranja = 2026 real · en "10 años": roja = el mes más caliente y azul = el mes más frío (el año sale en la etiqueta y en el tooltip)</div>
@@ -553,7 +575,7 @@ html[data-theme="navy"] .dn>div{background:#1b2a40}.dn b{font:800 21px Inter}.dn
 </div>
 
 <nav class="dock glass" id="dock">
-  <a href="#inicio" data-s="inicio">Resumen</a><a href="#precios" data-s="precios">Precios</a><a href="#comparativo" data-s="comparativo">Comparativo</a><a href="#simulador" data-s="simulador">Simulador</a><a href="#ciclos" data-s="ciclos">Ciclos</a><a href="#graficas" data-s="graficas">Gráficas</a><a href="#conceptos" data-s="conceptos">Costos</a><a href="#ventas" data-s="ventas">Ventas</a><a href="#temperatura" data-s="temperatura">Temperatura</a>
+  <a href="#inicio" data-s="inicio">Resumen</a><a href="#precios" data-s="precios">Precios</a><a href="#comparativo" data-s="comparativo">Comparativo</a><a href="#simulador" data-s="simulador">Simulador</a><a href="#ciclos" data-s="ciclos">Ciclos</a><a href="#graficas" data-s="graficas">Gráficas</a><a href="#conceptos" data-s="conceptos">Desglose costos</a><a href="#ventas" data-s="ventas">Ventas</a><a href="#temperatura" data-s="temperatura">Temperatura</a>
   <div class="plus" id="toTop" title="Arriba">↑</div>
 </nav>
 
@@ -593,16 +615,22 @@ const siteOK=c=>SITE!=='all'||c.site!=='ow'||c.sis===owSis();
 const HAof=L=>Object.values(L.reduce((m,c)=>(m[(c.site||'')+c.esc]=c.ha,m),{})).reduce((a,b)=>a+b,0);
 const NCs=(L,s)=>new Set(L.filter(c=>c.sis===s).map(c=>c.cic)).size;
 const GCL=()=>SITE==='all'?'Santa Fe + Owen '+(owSis()==='semi'?'semi (E1)':'tec (E2)'):'granja completa (500 ha + 100 ha)';
-const PDEF={tiers:[[0,42],[14,46],[17,49],[19,52],[22,55],[26,60],[29,62]],gr:1,ck:{18:66,20:68,25:73},cm:{semi:{18:53,20:55,25:57},tec:{18:50,20:52,25:54}},fr:{18:1.50,20:1.55,25:1.70},pref:20.50,lvUsd:6.5,tc:18.4,lref:119.6,v2:1,v3:1,v5:1};
+const PDEF={tiers:[[0,42],[14,46],[17,49],[19,52],[22,55],[26,60],[29,62]],gr:1,ck:{18:66,20:68,25:73},cm:{semi:{18:53,20:55,25:57},tec:{18:50,20:52,25:54}},fr:{18:1.50,20:1.55,25:1.70},pref:20.50,lvUsd:6.5,tc:18.4,lref:119.6,oc:{semi:[3.5,2.5,0.5,1.8,1.2,1.39],tec:[3.5,2.5,0.5,1.8,1.2,1.39]},v2:1,v3:1,v5:1,v6:1};
 const LARVA=()=>(PRC.lvUsd||0)*(PRC.tc||0);
 const TI={18:2,20:3,25:4};
 const TLAB=['Menos de 14 g','14 a 16.9 g','17 a 18.9 g','19 a 21.9 g','22 a 25.9 g','26 a 28.9 g','29 g o más'];
 let PRC=JSON.parse(JSON.stringify(PDEF));
-try{const x=JSON.parse(localStorage.getItem('p27-precios')||'null');if(x&&Array.isArray(x.tiers)&&x.tiers.length===7&&x.ck&&x.fr){if(!(x.lvUsd>=0))x.lvUsd=6.5;if(!(x.tc>0))x.tc=18.4;if(!(x.lref>0))x.lref=119.6;delete x.larva;if(!x.v2){x.pref=PDEF.pref;x.v2=1;}if(!x.v3){x.tiers=JSON.parse(JSON.stringify(PDEF.tiers));x.gr=PDEF.gr;x.v3=1;}if(!(x.gr>=0))x.gr=1;if(!x.cm||!x.cm.semi||!x.cm.tec||!x.v5){x.cm=JSON.parse(JSON.stringify(PDEF.cm));x.v5=1;}PRC=x;}}catch(e){}
+try{const x=JSON.parse(localStorage.getItem('p27-precios')||'null');if(x&&Array.isArray(x.tiers)&&x.tiers.length===7&&x.ck&&x.fr){if(!(x.lvUsd>=0))x.lvUsd=6.5;if(!(x.tc>0))x.tc=18.4;if(!(x.lref>0))x.lref=119.6;delete x.larva;if(!x.v2){x.pref=PDEF.pref;x.v2=1;}if(!x.v3){x.tiers=JSON.parse(JSON.stringify(PDEF.tiers));x.gr=PDEF.gr;x.v3=1;}if(!(x.gr>=0))x.gr=1;if(!x.cm||!x.cm.semi||!x.cm.tec||!x.v5){x.cm=JSON.parse(JSON.stringify(PDEF.cm));x.v5=1;}if(!x.v6||!x.oc||!x.oc.semi||!x.oc.tec){x.oc=JSON.parse(JSON.stringify(PDEF.oc));x.v6=1;}PRC=x;}}catch(e){}
 const savePRC=()=>{try{localStorage.setItem('p27-precios',JSON.stringify(PRC));}catch(e){}};
 const baseOf=p=>{let v=PRC.tiers[0][1];for(const [d,pr] of PRC.tiers) if(p>=d) v=pr;return v;};const price=p=>baseOf(p)+(PRC.gr||0)*p;
 const CSC=()=>SCEN==='act'?'act':'meta';
-const CKs=(t,sis,sc)=>((sc||CSC())==='meta'&&sis&&PRC.cm&&PRC.cm[sis]?PRC.cm[sis][t]:PRC.ck[t]);
+const OCN=['Nómina','Diésel','Gasolina','Electricidad','Mantenimiento','Otros gastos'],OCC=['#1D9E75','#5DCAA5','#9FE1CB','#7F77DD','#AFA9EC','#B3B3B3'];
+const OCS=sis=>(PRC.oc[sis||'semi']||PRC.oc.semi).reduce((a,b)=>a+(+b||0),0);
+let CKMC=null;
+function ckm(){if(CKMC)return CKMC;const g={};DATA.filter(siteOK).forEach(c=>{const k=c.sis+'|'+c.talla,o=g[k]||(g[k]={a:0,l:0,kg:0});const kF=KF(c.talla);
+  o.a+=c.weeks.reduce((x,w)=>x+w.al,0)*kF*PA();o.l+=c.weeks[0].org/1000*LARVA();o.kg+=c.events.reduce((x,e)=>x+e.kg,0);});
+  CKMC={semi:{},tec:{}};Object.entries(g).forEach(([k,o])=>{const [sx,t]=k.split('|');CKMC[sx][t]=(o.a+o.l)/o.kg+OCS(sx);});return CKMC;}
+const CKs=(t,sis,sc)=>{if((sc||CSC())==='meta'&&sis){const v=ckm()[sis]&&ckm()[sis][t];return v!=null?v:(PRC.cm[sis]?PRC.cm[sis][t]:PRC.ck[t]);}return PRC.ck[t];};
 const FRREF={18:1.50,20:1.55,25:1.70};
 const OTR=(t,sis,sc)=>(CKs(t,sis,sc)||0)-(FRREF[t]||0)*PRC.pref;
 const KF=t=>FRREF[t]&&PRC.fr[t]>0?PRC.fr[t]/FRREF[t]:1;const META=new Proxy({},{get:(o,e)=>PRC.fr[{S1:25,T1:25,S2:20,T2:20,S3:18,T3:18}[e]]});
@@ -650,12 +678,12 @@ const C_V=()=>isNavy()?'#E6EEF6':'#1C1C1E', C_C='#E8603C', C_G=()=>isNavy()?'#4F
 function calc(c,pa){
   const kF=KF(c.talla);const w=kF===1?c.weeks:c.weeks.map(x=>({...x,al:x.al*kF})), ev=c.events.map(e=>({...e,al:e.al!=null?e.al*kF:e.al,pb:baseOf(e.p),pr:price(e.p),v:e.kg*price(e.p)}));
   const sem=w[0].org, cos=ev.reduce((a,e)=>a+e.org,0), kg=ev.reduce((a,e)=>a+e.kg,0), al=w.reduce((a,x)=>a+x.al,0), v=ev.reduce((a,e)=>a+e.v,0);
-  const L=w[w.length-1],ld=sem/1000*(LARVA()-(PRC.lref||0)),ot=kg*OTR(c.talla,c.sis)+ld,otA=kg*OTR(c.talla,c.sis,'act')+ld;
+  const MT=CSC()==='meta',L=w[w.length-1],ld0=sem/1000*(LARVA()-(PRC.lref||0)),ld=MT?sem/1000*LARVA():ld0,okg=MT?OCS(c.sis):OTR(c.talla,c.sis),rdb=MT?kg*okg:kg*okg-sem/1000*(PRC.lref||0),ot=kg*okg+ld,otA=kg*OTR(c.talla,c.sis,'act')+ld0;
   {const lt=sem/1000*LARVA(),rs=ot-lt,oS=ev.reduce((a,e)=>a+e.org,0),fc=al/kg,n=ev.length-1;
    const bd=ev.map(e=>e.org*w.filter(x=>x.dc>0&&x.f<=e.f).reduce((a,x)=>a+x.p,0)*7/1000),bS=bd.reduce((a,b)=>a+b,0);
    let aP=0;ev.forEach((e,i)=>{if(i<n){e.al=(e.al!=null?e.al:e.kg*fc);aP+=e.al;}});ev[n].al=al-aP;
    ev.forEach((e,i)=>{const sh=bS?bd[i]/bS:e.kg/kg;e.ca=e.al*pa;e.cl=lt*e.org/oS;e.cr=rs*sh;e.co=e.ca+e.cl+e.cr;e.u=e.v-e.co;e.coA=e.ca+e.cl+(otA-lt)*sh;});}
-  return {...c,weeks:w,kF,ev,ib:ev.reduce((a,e)=>a+e.kg*e.pb,0),name:`${SITE==='all'?(c.site==='ow'?'Owen · ':'SF · '):''}${c.cic===1?'1er':c.cic===2?'2do':'3er'} ciclo ${c.ha} ha ${c.talla} g`,costoA:al*pa+otA,ganA:v-al*pa-otA,sem,cos,sob:cos/sem,kg,kgha:kg/c.ha,al,fca:al/kg,calim:al*pa,otros:ot,ld,costo:al*pa+ot,venta:v,gan:v-al*pa-ot,galim:v-al*pa,
+  return {...c,weeks:w,kF,ev,ib:ev.reduce((a,e)=>a+e.kg*e.pb,0),name:`${SITE==='all'?(c.site==='ow'?'Owen · ':'SF · '):''}${c.cic===1?'1er':c.cic===2?'2do':'3er'} ciclo ${c.ha} ha ${c.talla} g`,costoA:al*pa+otA,ganA:v-al*pa-otA,sem,cos,sob:cos/sem,kg,kgha:kg/c.ha,al,fca:al/kg,calim:al*pa,otros:ot,ld,okg,rdb,costo:al*pa+ot,venta:v,gan:v-al*pa-ot,galim:v-al*pa,
     fs:w[0].f,fc:L.f,dc:L.dc,nsem:w.length,pf:L.p,inc:(L.p-w[0].p)/(L.dc/7),orgm2:cos/(c.ha*1e4),pprom:v/kg,maxb:Math.max(...w.map(x=>x.org*x.p/1000/c.ha))};
 }
 let PAV=20.5;const PA=()=>PAV;
@@ -686,7 +714,7 @@ function chips(){
 }
 
 function escInfo(){const el=$('escInfo');if(!el)return;const f=o=>`$${fmt(o[18],o[18]%1?2:0)} / $${fmt(o[20],o[20]%1?2:0)} / $${fmt(o[25],o[25]%1?2:0)}`;
-  const a=`<b>Actual</b>: ${f(PRC.ck)} por kg (18 / 20 / 25 g, semi y tec igual)`,m=`<b>Meta 2027</b>: semi ${f(PRC.cm.semi)} · tec ${f(PRC.cm.tec)}`;
+  const a=`<b>Actual</b>: ${f(PRC.ck)} por kg (18 / 20 / 25 g, semi y tec igual)`,CM_=sx=>({18:+CKs(18,sx,'meta').toFixed(2),20:+CKs(20,sx,'meta').toFixed(2),25:+CKs(25,sx,'meta').toFixed(2)}),m=`<b>Meta 2027</b> (calculado: alimento + larva + conceptos): semi ${f(CM_('semi'))} · tec ${f(CM_('tec'))}`;
   el.innerHTML=SCEN==='act'?`<span class="ek act">PROYECTO ACTUAL</span>Costo de producción ${a}. Los costos se editan abajo, en "Precios y costos".`
    :SCEN==='meta'?`<span class="ek meta">PROYECTO META 2027</span>Todo el index con el costo meta: ${m}. Los costos se editan abajo, en "Precios y costos".`
    :`<span class="ek cmp">ACTUAL VS META</span>El index muestra la meta (${m}) y, en azul, el proyecto actual (${a}) con la diferencia. La venta es igual en los dos: solo cambia el costo.`;}
@@ -750,7 +778,7 @@ function tables(L){
     {c:CL,l:'Larva',k:`${fmt(o.sem/1000)} millares × $${fmt(LARVA(),2)}`,v:M(lar),p:K(lar/o.kg)},
     {c:CO,l:'Nómina, energía, diésel',k:'resto del costo de producción',v:M(rest),p:K(rest/o.kg)},
     {t:1,l:'Costo total',k:`${fmt(o.kg)} kg`,v:M(o.costo),p:K(o.costo/o.kg)}],
-    note:o.talla&&(o.sis||CSC()==='act')?`${CSC()==='meta'?'Costo meta 2027 ('+o.sis+'). ':''}Larva + nómina y demás salen del costo de producción: **$${fmt(CKs(o.talla,o.sis),2)}/kg − (FCA ${fmt(FRREF[o.talla],2)} × $${fmt(PRC.pref,2)}) = $${fmt(OTR(o.talla,o.sis),2)}/kg**`:o.talla?`Costo meta 2027 ${o.talla} g: semi $${fmt(PRC.cm.semi[o.talla],2)}/kg · tec $${fmt(PRC.cm.tec[o.talla],2)}/kg; a cada uno se le resta su alimento de referencia (FCA ${fmt(FRREF[o.talla],2)} × $${fmt(PRC.pref,2)}).`:'Larva + nómina y demás salen del costo de producción de cada talla ($66 / $68 / $73) menos su alimento de referencia.'});};
+    note:CSC()==='meta'?(o.talla&&o.sis?`Costo meta 2027 (${o.sis}) = alimento + larva + conceptos: **$${fmt(CKs(o.talla,o.sis),2)}/kg** (conceptos $${fmt(OCS(o.sis),2)}/kg, editables en Desglose de costos)`:`Costo meta 2027 = alimento + larva + conceptos editables (semi $${fmt(OCS('semi'),2)}/kg · tec $${fmt(OCS('tec'),2)}/kg) en Desglose de costos.`):o.talla&&(o.sis||CSC()==='act')?`Larva + nómina y demás salen del costo de producción: **$${fmt(CKs(o.talla,o.sis),2)}/kg − (FCA ${fmt(FRREF[o.talla],2)} × $${fmt(PRC.pref,2)}) = $${fmt(OTR(o.talla,o.sis),2)}/kg**`:o.talla?`Costo meta 2027 ${o.talla} g: semi $${fmt(PRC.cm.semi[o.talla],2)}/kg · tec $${fmt(PRC.cm.tec[o.talla],2)}/kg; a cada uno se le resta su alimento de referencia (FCA ${fmt(FRREF[o.talla],2)} × $${fmt(PRC.pref,2)}).`:'Larva + nómina y demás salen del costo de producción de cada talla ($66 / $68 / $73) menos su alimento de referencia.'});};
   const tipVenta=(evs,o,lbl)=>TT({h:lbl+' · Importe de venta',v:M(o.venta),bar:[['Precio base',o.ib,CB],['+ Gramo',o.venta-o.ib,CG]],cols:C4,rows:evs.map(e=>({c:e.t==='Cosecha final'?CG:CA,l:e.t,k:`${fmt(e.kg)} kg × $${fmt(e.pr,2)}`,k2:e.pb!=null?`$${fmt(e.pb,e.pb%1?2:0)} base + ${fmt(GRp,GRp%1?2:0)} × ${fmt(e.p,2)} g`:'',v:M(e.v),p:K(e.pr)})).concat([{t:1,l:'Importe venta',k:`${fmt(o.kg)} kg`,v:M(o.venta),p:K(o.venta/o.kg)}])});
   const tipBase=o=>TT({h:'Precio de venta ponderado',v:K(o.venta/o.kg)+'/kg',bar:[['Precio base',o.ib,CB],['+ Gramo',o.venta-o.ib,CG]],cols:C4,rows:[
     {c:CB,l:'Precio base',k:'importe base ÷ kg',k2:`${M(o.ib)} ÷ ${fmt(o.kg)} kg`,v:M(o.ib),p:K(o.ib/o.kg)},
@@ -1126,7 +1154,7 @@ function cmpTab(){if(SCEN!=='cmp'){cmpTab0();return;}
   let A,M_;try{SCEN='act';cmpTab0();A=grab();SCEN='meta';cmpTab0();M_=grab();}finally{SCEN=keep;}
   const rec=$('cmpRec').innerHTML,f=x=>`$${fmt(x,x%1?2:0)}`;
   const sys=fS==='all'?['semi','tec']:[fS];
-  const lab=(t,sc)=>sc==='act'?`PROYECTO ACTUAL · ${f(PRC.ck[t])}/kg`:`META 2027 · ${sys.map(s=>(sys.length>1?s+' ':'')+f(PRC.cm[s][t])).join(' · ')}/kg`;
+  const lab=(t,sc)=>sc==='act'?`PROYECTO ACTUAL · ${f(PRC.ck[t])}/kg`:`META 2027 · ${sys.map(s=>(sys.length>1?s+' ':'')+f(+CKs(t,s,'meta').toFixed(2))).join(' · ')}/kg`;
   const box=$('cmpCards');box.innerHTML='';
   M_.sort((a,b)=>A.findIndex(x=>x.t===a.t)-A.findIndex(x=>x.t===b.t));
   A.forEach(a=>{const m=M_.find(x=>x.t===a.t);[[a,'act'],[m,'meta']].forEach(([o,sc])=>{if(!o)return;const el=o.el;el.classList.remove('win');el.classList.add(sc==='act'?'cc-act':'cc-meta');
@@ -1180,10 +1208,10 @@ function pcBuild(){
   $('pcPref').textContent=fmt(PRC.pref,2);
   const PJ={2:18,3:20,4:25};
   let h=`<label class="pc-gr"><span>Pesos por gramo ($/kg por cada g de peso)<small style="display:block">Precio = precio base + este valor × peso. Pon 0 para cobrar solo el precio base.</small></span><input type="number" step="0.1" min="0" data-k="gr" id="pcGr" value="${PRC.gr}"></label>`;
-  h+=`<div class="tw"><table class="pctb"><thead><tr><th>Rango de talla</th><th>Precio base<br>$/kg</th><th title="Precio de venta (base + gramo) al peso más chico y al más grande del rango">Precio de venta en el rango<br>(peso más chico · más grande)</th><th>Proyecto</th><th>Venta a la talla<br>$/kg</th><th class="c-act">Costo proyecto<br>actual $/kg</th><th class="c-meta">Costo proyecto meta<br>semi $/kg</th><th class="c-meta">Costo proyecto meta<br>tec $/kg</th><th title="FCA con el que produce el proyecto. Si lo subes se gasta más alimento y sube el costo.">FCA del<br>proyecto</th><th class="c-act">Utilidad/kg<br>actual</th><th class="c-meta">Utilidad/kg meta<br>semi · tec</th></tr></thead><tbody>`;
+  h+=`<div class="tw"><table class="pctb"><thead><tr><th>Rango de talla</th><th>Precio base<br>$/kg</th><th title="Precio de venta (base + gramo) al peso más chico y al más grande del rango">Precio de venta en el rango<br>(peso más chico · más grande)</th><th>Proyecto</th><th>Venta a la talla<br>$/kg</th><th class="c-act">Costo proyecto<br>actual $/kg</th><th class="c-meta">Costo meta semi<br>$/kg (calculado)</th><th class="c-meta">Costo meta tec<br>$/kg (calculado)</th><th title="FCA con el que produce el proyecto. Si lo subes se gasta más alimento y sube el costo.">FCA del<br>proyecto</th><th class="c-act">Utilidad/kg<br>actual</th><th class="c-meta">Utilidad/kg meta<br>semi · tec</th></tr></thead><tbody>`;
   PRC.tiers.forEach((t,i)=>{const p=PJ[i];
     h+=`<tr><td>${TLAB[i]}</td><td><input type="number" step="0.5" min="0" data-k="t" data-i="${i}" value="${t[1]}"></td><td class="ex" id="pcEx${i}"></td>`;
-    if(p)h+=`<td class="pj">${p} g</td><td class="vv" id="pcV${p}"></td><td class="c-act"><input type="number" step="0.5" min="0" data-k="ck" data-t="${p}" value="${PRC.ck[p]}"></td><td class="c-meta"><input type="number" step="0.5" min="0" data-k="cms" data-t="${p}" value="${PRC.cm.semi[p]}"></td><td class="c-meta"><input type="number" step="0.5" min="0" data-k="cmt" data-t="${p}" value="${PRC.cm.tec[p]}"></td><td><input type="number" step="0.01" min="0" data-k="fr" data-t="${p}" value="${PRC.fr[p]}"></td><td class="c-act uu" id="pcUA${p}"></td><td class="c-meta uu" id="pcUM${p}"></td>`;
+    if(p)h+=`<td class="pj">${p} g</td><td class="vv" id="pcV${p}"></td><td class="c-act"><input type="number" step="0.5" min="0" data-k="ck" data-t="${p}" value="${PRC.ck[p]}"></td><td class="c-meta cmc" id="pcCS${p}" title="Calculado: alimento + larva del proyecto + conceptos (Desglose de costos)"></td><td class="c-meta cmc" id="pcCT${p}" title="Calculado: alimento + larva del proyecto + conceptos (Desglose de costos)"></td><td><input type="number" step="0.01" min="0" data-k="fr" data-t="${p}" value="${PRC.fr[p]}"></td><td class="c-act uu" id="pcUA${p}"></td><td class="c-meta uu" id="pcUM${p}"></td>`;
     else h+=`<td class="na">solo podas</td><td></td><td class="c-act"></td><td class="c-meta"></td><td class="c-meta"></td><td></td><td class="c-act"></td><td class="c-meta"></td>`;
     h+='</tr>';});
   h+='</tbody></table></div><div id="pcN18" style="display:none"></div><div id="pcN20" style="display:none"></div><div id="pcN25" style="display:none"></div><div class="pc-h" id="pcFoot" style="margin:8px 0 0"></div>';
@@ -1192,9 +1220,9 @@ function pcBuild(){
   document.querySelectorAll('#precios input').forEach(inp=>inp.oninput=()=>{const v=parseFloat(inp.value),k=inp.dataset.k;
     const bad=m=>{inp.classList.add('bad');inp.title=m;};inp.classList.remove('bad');inp.title='';
     if(!(v>=0)||inp.value===''){bad('Escribe un número mayor o igual a 0');return;}
-    const isC=k==='ck'||k==='cms'||k==='cmt';
+    const isC=k==='ck';
     if(isC){const mn=FRREF[inp.dataset.t]*PRC.pref;if(v<mn){bad(`Mínimo $${fmt(mn,2)}/kg: es solo el alimento (FCA ${fmt(FRREF[inp.dataset.t],2)} × $${fmt(PRC.pref,2)}). El costo no puede ser menor.`);return;}}
-    if(k==='pref'){const all=[];[18,20,25].forEach(t=>{all.push([t,PRC.ck[t]]);['semi','tec'].forEach(sx=>all.push([t,PRC.cm[sx][t]]));});const x=all.find(([t,c])=>FRREF[t]*v>c);if(x){bad(`Con alimento a $${fmt(v,2)} el alimento de ${x[0]} g (${fmt(FRREF[x[0]]*v,2)}/kg) supera un costo de $${fmt(x[1],2)}/kg. Sube ese costo primero.`);return;}}
+    if(k==='pref'){const all=[];[18,20,25].forEach(t=>{all.push([t,PRC.ck[t]]);});const x=all.find(([t,c])=>FRREF[t]*v>c);if(x){bad(`Con alimento a $${fmt(v,2)} el alimento de ${x[0]} g (${fmt(FRREF[x[0]]*v,2)}/kg) supera un costo de $${fmt(x[1],2)}/kg. Sube ese costo primero.`);return;}}
     if((k==='fr')&&!(v>0)){bad('El FCA debe ser mayor a 0');return;}
     if(k==='t'){PRC.tiers[+inp.dataset.i][1]=v;}
     else if(k==='gr'){PRC.gr=v;}
@@ -1203,12 +1231,13 @@ function pcBuild(){
     else PRC[k][inp.dataset.t]=v;savePRC();pcNotes();render();});
   pcNotes();}
 function pcNotes(){
-  if($('pcHint'))$('pcHint').innerHTML=SCEN==='act'?'Estás viendo el <b>Proyecto actual</b>: el index usa el costo de producción de la columna "Costo proyecto actual". Los costos meta (verde) se aplican en <b>Proyecto meta 2027</b> y en <b>Actual vs meta</b>.':SCEN==='meta'?'Estás viendo el <b>Proyecto meta 2027</b>: el index usa los costos meta (verde), semi y tec por separado. Si los cambias, se recalcula todo.':'Estás viendo <b>Actual vs meta</b>: los costos meta (verde) mueven las columnas principales y el "Costo proyecto actual" mueve las columnas azules de comparación.';
+  if($('pcHint'))$('pcHint').innerHTML=SCEN==='act'?'Estás viendo el <b>Proyecto actual</b>: el index usa el costo de producción de la columna "Costo proyecto actual". Los costos meta (verde) se aplican en <b>Proyecto meta 2027</b> y en <b>Actual vs meta</b>.':SCEN==='meta'?'Estás viendo el <b>Proyecto meta 2027</b>: el costo meta (verde) se calcula solo para cada proyecto = alimento (FCA × precio) + larva + conceptos editables en <b>Desglose de costos</b> (nómina, diésel, gasolina, electricidad, mantenimiento y otros).':'Estás viendo <b>Actual vs meta</b>: los costos meta (verde) mueven las columnas principales y el "Costo proyecto actual" mueve las columnas azules de comparación.';
   {const pa=PA(),U=x=>`<span class="${x<0?'neg':'pos'}">${x<0?'−':'+'}$${fmt(Math.abs(x),2)}</span>`;
-   [18,20,25].forEach(t=>{const al=PRC.fr[t]*pa,v=price(t),ca=OTR(t,null,'act')+al,cs=OTR(t,'semi','meta')+al,ct=OTR(t,'tec','meta')+al;
+   [18,20,25].forEach(t=>{const al=PRC.fr[t]*pa,v=price(t),ca=OTR(t,null,'act')+al,cs=CKs(t,'semi','meta'),ct=CKs(t,'tec','meta');
     if($('pcV'+t))$('pcV'+t).innerHTML=`$${fmt(v,2)}<div class="ex">$${fmt(baseOf(t),2)} + ${fmt(PRC.gr,2)} × ${t} g</div>`;
     if($('pcUA'+t)){$('pcUA'+t).innerHTML=U(v-ca);$('pcUA'+t).title=`Venta $${fmt(v,2)} − costo $${fmt(ca,2)} (alimento $${fmt(al,2)} + otros $${fmt(ca-al,2)})`;}
-    if($('pcUM'+t)){$('pcUM'+t).innerHTML=U(v-cs)+' · '+U(v-ct);$('pcUM'+t).title=`Venta $${fmt(v,2)} − costo semi $${fmt(cs,2)} · tec $${fmt(ct,2)}`;}});
+    if($('pcUM'+t)){$('pcUM'+t).innerHTML=U(v-cs)+' · '+U(v-ct);$('pcUM'+t).title=`Venta $${fmt(v,2)} − costo semi $${fmt(cs,2)} · tec $${fmt(ct,2)}`;}
+    if($('pcCS'+t)){$('pcCS'+t).innerHTML=`$${fmt(cs,2)}`;$('pcCT'+t).innerHTML=`$${fmt(ct,2)}`;}});
    if($('pcFoot'))$('pcFoot').innerHTML=`La utilidad por kg es a la talla de la cosecha final (venta a esa talla − costo). Los costos son con alimento a $${fmt(PRC.pref,2)}; si cambias el alimento del index ($${fmt(pa,2)}), el costo se ajusta con la diferencia × FCA de referencia. <b>FCA del proyecto</b>: con el que se produce (corridas: 1.50 / 1.55 / 1.70). Si lo subes, el alimento de esa talla sube en proporción y el costo también; la parte de "otros costos" no cambia.`;}
   PRC.tiers.forEach(([th,b],i)=>{const e=$('pcEx'+i);if(!e)return;const lo=th,hi=i<6?PRC.tiers[i+1][0]-0.1:th+2;const l0=i?lo:13;e.textContent=`${fmt(l0,0)} g → $${fmt(price(l0),2)} · ${fmt(hi,1)} g → $${fmt(price(hi),2)}`;e.title=`${fmt(l0,0)} g: $${fmt(baseOf(l0),2)} base + ${fmt(PRC.gr,2)} × ${fmt(l0,0)} g = $${fmt(price(l0),2)} · ${fmt(hi,1)} g: $${fmt(baseOf(hi),2)} + ${fmt(PRC.gr,2)} × ${fmt(hi,1)} g = $${fmt(price(hi),2)}`;});
   if($('pcGr'))$('pcGr').classList.toggle('chg',PRC.gr!==PDEF.gr);
@@ -1217,7 +1246,7 @@ function pcNotes(){
   $('pcPrefIn').classList.toggle('chg',PRC.pref!==PDEF.pref);$('pcPaNow').textContent='$'+fmt(PA(),2);{const d=(PA()-PRC.pref)*PRC.fr[18];$('pcPaDif').textContent=(Math.abs(d)<0.005?'sin cambio':(d>0?'+':'−')+'$'+fmt(Math.abs(d),2)+'/kg');}$('pcPref').textContent=fmt(PRC.pref,2);$('pcLvUsd').classList.toggle('chg',PRC.lvUsd!==PDEF.lvUsd);$('pcTc').classList.toggle('chg',PRC.tc!==PDEF.tc);$('pcLvMx').textContent='$'+fmt(LARVA(),2);
   const dL=LARVA()-PRC.lref;$('pcLvN').innerHTML=`Fuente: análisis de ventas 2026 (larva = millares × 6.5 USD); tipo de cambio promedio 18.4. ${(()=>{const c=DATA.find(c=>c.sis==='semi')||DATA[0];const m=c.weeks[0].org/1000;return `Semi ${fmt(c.ha)} ha${SITE==='ow'?' (Owen 1 + 2)':''} = ${fmt(m)} millares × $${fmt(LARVA(),2)} = ${monM(m*LARVA())} por ciclo.`;})()} Los costos $66/$68/$73 ya incluyen la larva a $${fmt(PRC.lref,2)}; `+(Math.abs(dL)<0.005?'con este precio el costo no cambia. Si cambias el dólar o el tipo de cambio, el costo y la utilidad se ajustan solos.':`con $${fmt(LARVA(),2)} el costo <b>${dL>0?'sube':'baja'} ${monM(Math.abs(dL)*((DATA.find(c=>c.sis==='semi')||{weeks:[{org:0}]}).weeks[0].org/1000))} por ciclo en semi y ${monM(Math.abs(dL)*((DATA.find(c=>c.sis==='tec')||{weeks:[{org:0}]}).weeks[0].org/1000))} en tec</b>.`);
   const ch=JSON.stringify(PRC)!==JSON.stringify(PDEF);
-  $('pcInfo').textContent=(ch?'Hay valores cambiados (en amarillo). ':'')+'Valores iniciales: precio base 42 / 46 / 49 / 52 / 55 / 60 / 62 (moda de ventas 2026, junio–septiembre) + $1 por gramo; costo proyecto actual $66 / $68 / $73; costo proyecto meta semi $53 / $55 / $57 y tec $50 / $52 / $54; todos con alimento a $20.50.'+(ch?' Usa ↺ Restablecer para regresar.':'');
+  $('pcInfo').textContent=(ch?'Hay valores cambiados (en amarillo). ':'')+'Valores iniciales: precio base 42 / 46 / 49 / 52 / 55 / 60 / 62 (moda de ventas 2026, junio–septiembre) + $1 por gramo; costo proyecto actual $66 / $68 / $73; costo meta calculado = alimento + larva + conceptos (nómina $3.50, diésel $2.50, gasolina $0.50, electricidad $1.80, mantenimiento $1.20, otros $1.39 por kg, semi y tec); alimento a $20.50.'+(ch?' Usa ↺ Restablecer para regresar.':'');
   if($('tblVsub'))$('tblVsub').textContent='Precio = precio base del rango + $'+fmt(PRC.gr,2)+' × peso (g). Bases: '+PRC.tiers.map((t,k)=>`${k===0?'menos de 14 g':t[0]+' g'} $${fmt(t[1],t[1]%1?1:0)}`).join(' · ')+'. Costo de cada evento: alimento que le asigna la corrida + larva por número de camarones + resto por biomasa-días (pasa el mouse sobre el costo para ver el desglose).';}
 $('pcReset').onclick=()=>{PRC=JSON.parse(JSON.stringify(PDEF));savePRC();PAV=PDEF.pref;const i=$('pAlim');i.value=PDEF.pref.toFixed(2);i.classList.remove('bad');i.title='';pcBuild();render();};
 
@@ -1264,7 +1293,7 @@ const wiCur=k=>WAP==='all'?WIS.semi[k]:WIS[WAP][k];
 const wiSetPre=p=>{WI={...WI0,...p};WIS=WS0();PK.forEach(k=>{if(p[k]!=null){WIS.semi[k]=p[k];WIS.tec[k]=p[k];}});};
 const WIC=[
  {k:'dF',l:'Cambio de FCA',min:-0.30,max:0.30,st:0.01,v:x=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x),2),n:()=>{const A=allC(),sy=wiSysV();return 'FCA resultante: '+[18,20,25].map(t=>{const cs=A.filter(c=>c.talla==t&&sy.includes(c.sis));if(!cs.length)return '';const f=cs.reduce((a,c)=>a+c.al,0)/cs.reduce((a,c)=>a+c.kg,0);return `${t} g ${fmt(f+wiCur('dF'),2)}`;}).filter(Boolean).join(' · ')+`. Cada 0.10 menos ahorra ≈ $${fmt(0.1*wiPA(),2)}/kg.`;}},
- {k:'dO',l:'Otros costos (nómina, luz, diésel…)',min:-20,max:20,st:1,v:x=>(x>0?'+':x<0?'−':'')+Math.abs(x)+'%',n:()=>`Otros costos por kg: 18 g $${fmt(OTR(18)*(1+wiCur('dO')/100),2)} · 20 g $${fmt(OTR(20)*(1+wiCur('dO')/100),2)} · 25 g $${fmt(OTR(25)*(1+wiCur('dO')/100),2)}`},
+ {k:'dO',l:'Otros costos (nómina, luz, diésel…)',min:-20,max:20,st:1,v:x=>(x>0?'+':x<0?'−':'')+Math.abs(x)+'%',n:()=>CSC()==='meta'?`Otros costos por kg (conceptos de Desglose costos): semi $${fmt(OCS('semi')*(1+wiCur('dO')/100),2)} · tec $${fmt(OCS('tec')*(1+wiCur('dO')/100),2)}`:`Otros costos por kg: 18 g $${fmt(OTR(18)*(1+wiCur('dO')/100),2)} · 20 g $${fmt(OTR(20)*(1+wiCur('dO')/100),2)} · 25 g $${fmt(OTR(25)*(1+wiCur('dO')/100),2)}`},
  {k:'dP',l:'Precio de venta (todas las tallas)',min:-15,max:15,st:0.5,v:x=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x),1)+'%',n:()=>`Ejemplo: 20 g a $${fmt(price(20)*(1+WI.dP/100),2)}/kg en lugar de $${fmt(price(20),2)}`},
  {k:'dW',l:'Peso de cosecha final (± g)',min:-5,max:5,st:0.1,v:x=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x),1)+' g',n:()=>`Cosecha final promedio: ${[18,20,25].map(t=>{const x=allC().filter(c=>c.talla==t).map(c=>c.ev[c.ev.length-1]);return t+' g a '+fmt(x.reduce((a,e)=>a+e.p*e.kg,0)/x.reduce((a,e)=>a+e.kg,0)+wiCur('dW'),1)+' g';}).join(' · ')}. Cambia kilos, precio por talla y alimento; cada g más son ≈ ${wiCur('dW')?fmt(Math.abs(wiCur('dW'))/1.3,1):'0.8'} sem${Math.abs(wiCur('dW'))/1.3>1.05?'s':''} de cultivo ${wiCur('dW')<0?'menos':'más'} (no se mueve la fecha).`},
  {k:'dD',l:'Días de cultivo (± días por ciclo)',min:-21,max:21,st:1,v:x=>(x>0?'+':x<0?'−':'')+Math.abs(x)+(Math.abs(x)===1?' día':' días'),n:()=>wiDNote()},
@@ -1298,10 +1327,10 @@ function wiDNote(){const d=wiCur('dD'),A=allC(),sys=wiSysV();
     const fin=new Date(wiDays(last,d).fin+'T12:00:00');fin.setDate(fin.getDate()+d*(nc-1));const f=fin.toISOString().slice(0,10);
     return `${t} g × ${nc}: ${d>0?'+':'−'}${Math.abs(d*nc)} días al año, cierra ${fd(f)}${f>'2027-12-20'?' ⚠ frío':''}`;}).filter(Boolean).join(' · ')+'. '+base;}
 function wiSim(c){const pa=wiPA(),n=c.ev.length-1,ef=c.ev[n],S=WIS[c.sis]||WIS.semi;
-  const D=wiDays(c,S.dD||0),rd=Math.max(0,c.kg*OTR(c.talla,c.sis)-c.sem/1000*(PRC.lref||0))/Math.max(1,c.dc);
+  const D=wiDays(c,S.dD||0),rd=Math.max(0,c.rdb)/Math.max(1,c.dc);
   const orgF=Math.max(0,D.org+S.dS/100*c.sem),pF=Math.max(1,D.p+S.dW),kgF=orgF*pF/1000,dkg=kgF-ef.kg;
   const venta=c.ev.reduce((a,e,i)=>a+(i===n?kgF*wiPrice(pF):e.kg*wiPrice(e.p)),0);
-  const kg=c.kg+dkg,al=Math.max(0,c.al+D.al+c.fca*(kgF-D.kg)+S.dF*kg),otros=(kg*OTR(c.talla,c.sis)-(D.kg-ef.kg)*OTR(c.talla,c.sis)+D.d*rd)*(1+S.dO/100)+c.ld,costo=al*pa+otros;
+  const kg=c.kg+dkg,al=Math.max(0,c.al+D.al+c.fca*(kgF-D.kg)+S.dF*kg),otros=(kg*c.okg-(D.kg-ef.kg)*c.okg+D.d*rd)*(1+S.dO/100)+c.ld,costo=al*pa+otros;
   return {venta,kg,al,calim:al*pa,otros,costo,gan:venta-costo,cos:c.cos-ef.org+orgF,sem:c.sem,pkg:pF*kgF,kgF,dc:c.dc+D.d};}
 const WIPRE=[['act','Actual',{}],['meta','Meta: FCA −0.10 y otros −5%',{dF:-0.10,dO:-5}],['p84','Base 22–25.9 g a $59 (25 g ≈ $84)',{p25:59}],['malo','Año difícil: precio −5%, FCA +0.10, sobrevivencia −7 pts',{dP:-5,dF:0.10,dS:-7}],['peso','Cosechar 1 g más grande',{dW:1}],['sem1','+7 días por ciclo',{dD:7}],['al21','Alimento a $21.07',{pa:21.07}]];
 function wiBuild(){
@@ -1370,22 +1399,37 @@ function cpCalc(L,which){const mo=f=>new Date(f+'T12:00:00').getMonth(),z=()=>Ar
   L.forEach(c=>{const pa=PA();c.weeks.forEach(w=>R.alim[mo(w.f)]+=w.al*pa);const lt=c.sem/1000*LARVA();R.larva[mo(c.weeks[0].f)]+=lt;
     c.ev.forEach(e=>{const m=mo(e.f);V[m]+=e.v;if(e.t==='Cosecha final'){VC[m]+=e.v;KC[m]+=e.kg;}else{VP[m]+=e.v;KP[m]+=e.kg;}});});
   return {R,V,VP,VC,KP,KC};}
+let DHOV=null;
 function dona(L){
-  const s=k=>L.reduce((a,c)=>a+c[k],0),kg=s('kg'),co=s('costo'),coA=s('costoA'),ca=s('calim'),lar=L.reduce((a,c)=>a+c.sem/1000*LARVA(),0),CM=SCEN==='cmp';
+  const s=k=>L.reduce((a,c)=>a+c[k],0),kg=s('kg'),co=s('costo'),coA=s('costoA'),ca=s('calim'),lar=L.reduce((a,c)=>a+c.sem/1000*LARVA(),0),CM=SCEN==='cmp',ACT=SCEN==='act';
   if(!(kg>0&&co>0)){$('cpDona').innerHTML='';return;}
-  const caA=CM?L.reduce((a,c)=>a+(c.calimA!=null?c.calimA:c.calim),0):ca;
-  const R=[['Alimento','corridas × $'+fmt(PA(),2)+'/kg',ca,'#1F7A65',caA],['Larva','millares sembrados × precio',lar,'#2F6FAF',lar],['Nómina, energía y demás','resto del costo de producción, sin desglose',co-ca-lar,'#A9A9A9',coA-caA-lar]];
-  let acc=0;const grad=R.map(r=>{const a=acc/co*100;acc+=r[2];return `${r[3]} ${a.toFixed(2)}% ${(acc/co*100).toFixed(2)}%`;}).join(',');
-  const big=R.reduce((m,r)=>r[2]>m[2]?r:m,R[0]);
-  const sis=fS==='all'?'ambos sistemas':fS==='semi'?'semitecnificado':'tecnificado',tal=L.length?[...new Set(L.map(c=>c.talla))].map(t=>t+' g').join(' + '):'';
-  const sc=SCEN==='act'?'proyecto actual':'meta 2027';
-  $('cpDona').innerHTML=`<div class="cpdh"><span style="font-size:12.5px;font-weight:700;color:var(--ink2)">${SITEN[SITE]} · ${sis} · ${tal} · ${sc} · ${fmt(kg/1000,0)} t</span></div>
-   <div class="cpdb"><div class="dn" style="background:conic-gradient(${grad})" title="${R.map(r=>r[0]+': '+fmt(r[2]/co*100,1)+'%').join(' · ')}"><div><b>$${fmt(co/kg,2)}</b><small>costo/kg</small></div></div>
-    <div class="dl">${R.map(r=>`<div><span><i style="background:${r[3]}"></i>${r[0]}</span><b>${fmt(r[2]/co*100,1)}%</b></div>`).join('')}
-     <p>Donde más se carga: <b>${big[0].toLowerCase()}</b>, $${fmt(big[2]/kg,2)} de cada $${fmt(co/kg,2)} por kg.</p></div>
-    <table class="dt"><thead><tr><th>Concepto</th><th>Costo total</th><th>Costo/kg</th><th>%</th>${CM?'<th>Actual $/kg</th>':''}</tr></thead><tbody>
-     ${R.map(r=>`<tr><td><i style="background:${r[3]}"></i>${r[0]}<small>${r[1]}</small></td><td>${monM(r[2])}</td><td>$${fmt(r[2]/kg,2)}</td><td>${fmt(r[2]/co*100,1)}%</td>${CM?`<td>$${fmt(r[4]/kg,2)}</td>`:''}</tr>`).join('')}
-     <tr class="tt"><td>Total</td><td>${monM(co)}</td><td>$${fmt(co/kg,2)}</td><td>100%</td>${CM?`<td>$${fmt(coA/kg,2)}</td>`:''}</tr></tbody></table></div>`;}
+  const kgS=sx=>L.filter(c=>c.sis===sx).reduce((a,c)=>a+c.kg,0),kS=kgS('semi'),kT=kgS('tec');
+  let R=[['Alimento','FCA '+fmt(s('al')/kg,2)+' × $'+fmt(PA(),2),ca,'#BA7517'],['Larva','millares × precio',lar,'#378ADD']];
+  if(ACT)R.push(['Nómina, energía y demás','costo actual fijo, sin desglose',co-ca-lar,'#B3B3B3']);
+  else OCN.forEach((n,i)=>R.push([n,'editable',kS*(+PRC.oc.semi[i]||0)+kT*(+PRC.oc.tec[i]||0),OCC[i]]));
+  const tot=R.reduce((a,r)=>a+r[2],0),pk=x=>'$'+fmt(x/kg,2);
+  const sis=fS==='all'?'ambos sistemas':fS==='semi'?'semitecnificado':'tecnificado',tal=[...new Set(L.map(c=>c.talla))].map(t=>t+' g').join(' + ');
+  const sc=ACT?'proyecto actual':'meta 2027';
+  const r=78,Lc=2*Math.PI*r;let acc=0;
+  const svg=`<svg viewBox="0 0 200 200" class="dsvg"><circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--edge2)" stroke-width="28"/>`+R.map((x,i)=>{const seg=x[2]/tot*Lc,o=`<circle data-i="${i}" cx="100" cy="100" r="${r}" fill="none" stroke="${x[3]}" stroke-width="28" stroke-dasharray="${Math.max(seg-2.5,0.6).toFixed(2)} ${Lc.toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 100 100)"/>`;acc+=seg;return o;}).join('')+'</svg>';
+  const rows=R.map((x,i)=>{const p=x[2]/tot*100;return `<div class="dr" data-i="${i}"><div class="drh"><span><i style="background:${x[3]}"></i>${x[0]}<small>${x[1]}</small></span><span><b>${pk(x[2])}</b> · ${fmt(p,1)}% <small>· ${monM(x[2])}</small></span></div><div class="drb"><div style="width:${p.toFixed(1)}%;background:${x[3]}"></div></div></div>`;}).join('');
+  // editables
+  const inp=(sx,i)=>`<input type="number" step="0.01" min="0" data-sx="${sx}" data-i="${i}" value="${(+PRC.oc[sx][i]).toFixed(2)}" class="${+PRC.oc[sx][i]!==PDEF.oc[sx][i]?'chg':''}">`;
+  const ed=`<table class="oct"><thead><tr><th></th><th>Semi</th><th>Tec</th></tr></thead><tbody>${OCN.map((n,i)=>`<tr><td><i style="background:${OCC[i]}"></i>${n==='Mantenimiento'?'Manten.':n==='Otros gastos'?'Otros':n}</td><td>${inp('semi',i)}</td><td>${inp('tec',i)}</td></tr>`).join('')}<tr class="sm"><td>Suma</td><td>${fmt(OCS('semi'),2)}</td><td>${fmt(OCS('tec'),2)}</td></tr></tbody></table>`;
+  const sxs=fS==='all'?['semi','tec']:[fS];
+  const pr=`<table class="oct pr"><thead><tr><th></th>${sxs.map(x=>`<th>${x==='semi'?'Semi':'Tec'}</th>`).join('')}</tr></thead><tbody>${[18,20,25].map(t=>`<tr class="${tal===t+' g'?'on':''}"><td>${t} g</td>${sxs.map(x=>{const n=CKs(t,x,'meta'),o=PDEF.cm[x][t],d=n-o;return `<td title="Antes (fijo): $${fmt(o,2)}/kg">$${fmt(n,2)}<small class="${d<=0?'pos':'neg'}">${d<=0?'−':'+'}${fmt(Math.abs(d),2)}</small></td>`;}).join('')}</tr>`).join('')}</tbody></table>`;
+  $('cpDona').innerHTML=`<div class="dctx">${SITEN[SITE]} · ${sis} · ${tal} · ${sc} · ${fmt(kg/1000,0)} t</div>
+   <div class="dgrid"><div class="dleft"><div class="dwrap">${svg}<div class="dcen"><span id="dcL">costo/kg</span><b id="dcV">${pk(tot)}</b><span id="dcS">${monM(tot)}</span></div></div><div class="drows">${rows}</div></div>
+    <div class="dright"><div class="dh">Editables $/kg</div>${ed}<div class="dh" style="margin-top:9px">Costo meta por proyecto</div>${pr}<div class="dn2">Alimento y larva salen solos de cada proyecto (FCA y siembra). La diferencia es contra el costo meta fijo anterior.</div></div></div>
+   <div class="dtot"><span>Total</span><span>${pk(tot)} /kg · ${monM(tot)} · 100%${CM?` <small>· actual ${pk(coA)} /kg (${monM(coA)}) · <b class="${co<=coA?'pos':'neg'}">${co<=coA?'−':'+'}${monM(Math.abs(coA-co)).replace('−','')}</b> con la meta</small>`:''}</span></div>
+   ${ACT?'<div class="dn2" style="margin-top:6px">En <b>Proyecto actual</b> el costo es el fijo de 2026 y no se puede separar por concepto. Cambia a <b>Proyecto meta 2027</b> para ver nómina, diésel, electricidad, etc.</div>':''}`;
+  const hv=i=>{DHOV=i;const x=i==null?null:R[i];$('dcL').textContent=x?x[0]:'costo/kg';$('dcV').textContent=pk(x?x[2]:tot);$('dcS').textContent=x?fmt(x[2]/tot*100,1)+'% · '+monM(x[2]):monM(tot);
+    $('cpDona').querySelectorAll('[data-i]').forEach(e=>{if(e.tagName==='INPUT')return;const on=e.dataset.i==String(i);e.classList.toggle('hv',on);if(e.tagName==='circle')e.setAttribute('stroke-width',on?36:28);});};
+  $('cpDona').querySelectorAll('circle[data-i],.dr').forEach(e=>{e.onmouseenter=()=>hv(+e.dataset.i);e.onmouseleave=()=>hv(null);});
+  $('cpDona').querySelectorAll('.oct input').forEach(el=>el.onchange=()=>{const v=parseFloat(el.value);el.classList.remove('bad');el.title='';
+    if(!(v>=0)||el.value===''){el.classList.add('bad');el.title='Escribe un número mayor o igual a 0';return;}
+    PRC.oc[el.dataset.sx][+el.dataset.i]=v;savePRC();render();});
+}
 
 let CPT=null;
 function concepts(L){
@@ -1416,7 +1460,7 @@ function concepts(L){
   const kg=L.reduce((a,c)=>a+c.kg,0),V=M.reduce((a,m)=>a+A.V[m],0);
   const CT=L.reduce((a,c)=>a+(SCEN==='act'?c.costoA:c.costo),0);
   $('cpSub').innerHTML='En qué se va el costo de producción del proyecto, por concepto.';
-  $('cpFoot').innerHTML='<b>Alimento</b> = lo que comen los estanques cada semana (corridas) × precio del alimento. <b>Larva</b> = millares sembrados × precio. <b>Nómina, energía y demás</b> = lo que queda del costo de producción ($/kg editable en Precios y costos) después de alimento y larva; no hay datos para separarlo en nómina, energía, diésel, etc.';
+  $('cpFoot').innerHTML='<b>Alimento</b> = lo que comen los estanques cada semana (corridas) × precio del alimento, con el FCA del proyecto. <b>Larva</b> = millares sembrados × precio. <b>Nómina, diésel, gasolina, electricidad, mantenimiento y otros</b> = $/kg editables (semi y tec). En la meta 2027 el costo de cada proyecto = alimento + larva + conceptos, y se recalcula solo. El proyecto actual usa el costo fijo 2026.';
   const lab=M.map(m=>MES[m].replace(/^./,x=>x.toUpperCase()));let ca=0,va=0,cb=0;
   const ds=CPS.map(([k,l,col])=>({label:l,data:M.map(m=>+(A.R[k][m]/1e6).toFixed(3)),backgroundColor:col,stack:'s',order:2,borderRadius:2}));
   ds.push({type:'line',label:'Alimento + larva acumulado',data:M.map(m=>+((ca+=mt(m))/1e6).toFixed(3)),borderColor:'#8E3B2A',backgroundColor:'#8E3B2A',borderWidth:2.5,tension:.3,pointRadius:3,yAxisID:'y1',order:0});
@@ -1452,7 +1496,7 @@ TT.c12=(i)=>{if(!CPD)return null;const m=CPD.M[i],A=CPD.A,B=CPD.B,t=CPS.reduce((
         {c:'#8E3B2A',n:'Alimento + larva acumulado',v:[monM(ca)]},
         {c:C_G(),n:'Venta acumulada',v:[va?monM(va):'—']},
         {b:1,n:d>=0?'Venta ya cubre alimento + larva por':'Falta vender para cubrir alimento + larva',v:[(d>=0?'+':'−')+monM(Math.abs(d)).replace('−','')]}]};})()};};
-function render(){$('tt').style.opacity=0;markXC();document.body.classList.toggle('mcmp',SCEN==='cmp');document.body.classList.toggle('mact',SCEN==='act');document.body.classList.toggle('mmeta',SCEN==='meta');if($('srcInfo')&&!$('srcInfo').innerHTML)srcShow();$('tt')._k=null;chips();if($('pcTiers')&&!$('pcTiers').children.length)pcBuild();pcNotes();const L=sel();kpis(L);cmpTab();tables(L);try{concepts(L);}catch(e){console.error(e);}wiCalc();
+function render(){CKMC=null;$('tt').style.opacity=0;markXC();document.body.classList.toggle('mcmp',SCEN==='cmp');document.body.classList.toggle('mact',SCEN==='act');document.body.classList.toggle('mmeta',SCEN==='meta');if($('srcInfo')&&!$('srcInfo').innerHTML)srcShow();$('tt')._k=null;chips();if($('pcTiers')&&!$('pcTiers').children.length)pcBuild();pcNotes();const L=sel();kpis(L);cmpTab();tables(L);try{concepts(L);}catch(e){console.error(e);}wiCalc();
   const tk=++RT,q=QUICK;requestAnimationFrame(()=>setTimeout(()=>{if(tk!==RT)return;const q0=QUICK;QUICK=q;try{charts(L);}finally{QUICK=q0;}},0));}
 
 // ver en grande
