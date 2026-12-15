@@ -457,6 +457,12 @@ html[data-theme="navy"] .dn>div{background:#1b2a40}.dn b{font:800 21px Inter}.dn
 @media(max-width:640px){.dleft{grid-template-columns:1fr}}
 .edc{display:block;margin:6px auto 0;width:max-content;font-size:11px;font-weight:800;color:#fff;background:#1F7A5C;padding:4px 10px;border-radius:999px;text-decoration:none;cursor:pointer}.edc:hover{background:#17624A}
 .dright.flash{animation:fl 1.8s}@keyframes fl{0%,60%{background:rgba(47,156,126,.18);border-radius:10px}100%{background:transparent}}
+.fbst{position:fixed;bottom:18px;left:16px;z-index:80;display:flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font:700 11.5px Inter,system-ui,sans-serif;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.08);backdrop-filter:blur(10px);color:#333;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:default}
+.fbst i{width:8px;height:8px;border-radius:50%;background:#bbb}.fbst.ok i{background:#22A06B;box-shadow:0 0 0 3px rgba(34,160,107,.2)}.fbst.off i,.fbst.err i{background:#D9822B}.fbst.flash{animation:fbf 1.6s}
+@keyframes fbf{0%{background:#DCF3E7}100%{background:rgba(255,255,255,.82)}}
+html[data-theme="navy"] .fbst{background:rgba(20,33,55,.85);color:#e6edf7;border-color:rgba(255,255,255,.12)}
+@media print{.fbst{display:none}}
+@media(max-width:760px){.fbst{bottom:78px;left:auto;right:10px;padding:3px 9px;font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -622,8 +628,9 @@ const LARVA=()=>(PRC.lvUsd||0)*(PRC.tc||0);
 const TI={18:2,20:3,25:4};
 const TLAB=['Menos de 14 g','14 a 16.9 g','17 a 18.9 g','19 a 21.9 g','22 a 25.9 g','26 a 28.9 g','29 g o más'];
 let PRC=JSON.parse(JSON.stringify(PDEF));
-try{const x=JSON.parse(localStorage.getItem('p27-precios')||'null');if(x&&Array.isArray(x.tiers)&&x.tiers.length===7&&x.ck&&x.fr){if(!(x.lvUsd>=0))x.lvUsd=6.5;if(!(x.tc>0))x.tc=18.4;if(!(x.lref>0))x.lref=119.6;delete x.larva;if(!x.v2){x.pref=PDEF.pref;x.v2=1;}if(!x.v3){x.tiers=JSON.parse(JSON.stringify(PDEF.tiers));x.gr=PDEF.gr;x.v3=1;}if(!(x.gr>=0))x.gr=1;if(!x.cm||!x.cm.semi||!x.cm.tec||!x.v5){x.cm=JSON.parse(JSON.stringify(PDEF.cm));x.v5=1;}if(!x.v6||!x.oc||!x.oc.semi||!x.oc.tec){x.oc=JSON.parse(JSON.stringify(PDEF.oc));x.v6=1;}if(!x.v7){if(JSON.stringify(x.oc.tec)===JSON.stringify([3.5,2.5,0.5,1.8,1.2,1.39]))x.oc.tec=PDEF.oc.tec.slice();x.v7=1;}PRC=x;}}catch(e){}
-const savePRC=()=>{try{localStorage.setItem('p27-precios',JSON.stringify(PRC));}catch(e){}};
+function migPRC(x){try{if(x&&Array.isArray(x.tiers)&&x.tiers.length===7&&x.ck&&x.fr){if(!(x.lvUsd>=0))x.lvUsd=6.5;if(!(x.tc>0))x.tc=18.4;if(!(x.lref>0))x.lref=119.6;delete x.larva;if(!x.v2){x.pref=PDEF.pref;x.v2=1;}if(!x.v3){x.tiers=JSON.parse(JSON.stringify(PDEF.tiers));x.gr=PDEF.gr;x.v3=1;}if(!(x.gr>=0))x.gr=1;if(!x.cm||!x.cm.semi||!x.cm.tec||!x.v5){x.cm=JSON.parse(JSON.stringify(PDEF.cm));x.v5=1;}if(!x.v6||!x.oc||!x.oc.semi||!x.oc.tec){x.oc=JSON.parse(JSON.stringify(PDEF.oc));x.v6=1;}if(!x.v7){if(JSON.stringify(x.oc.tec)===JSON.stringify([3.5,2.5,0.5,1.8,1.2,1.39]))x.oc.tec=PDEF.oc.tec.slice();x.v7=1;}return x;}}catch(e){}return null;}
+{let _m=null;try{_m=migPRC(JSON.parse(localStorage.getItem('p27-precios')||'null'));}catch(e){}if(_m)PRC=_m;}
+const savePRC=()=>{try{localStorage.setItem('p27-precios',JSON.stringify(PRC));}catch(e){};if(window.FBP)window.FBP();};
 const baseOf=p=>{let v=PRC.tiers[0][1];for(const [d,pr] of PRC.tiers) if(p>=d) v=pr;return v;};const price=p=>baseOf(p)+(PRC.gr||0)*p;
 const CSC=()=>SCEN==='act'?'act':'meta';
 const OCN=['Nómina','Diésel','Gasolina','Electricidad','Mantenimiento','Otros gastos'],OCC=['#1D9E75','#5DCAA5','#9FE1CB','#7F77DD','#AFA9EC','#B3B3B3'];
@@ -688,7 +695,7 @@ function calc(c,pa){
   return {...c,weeks:w,kF,ev,ib:ev.reduce((a,e)=>a+e.kg*e.pb,0),name:`${SITE==='all'?(c.site==='ow'?'Owen · ':'SF · '):''}${c.cic===1?'1er':c.cic===2?'2do':'3er'} ciclo ${c.ha} ha ${c.talla} g`,costoA:al*pa+otA,ganA:v-al*pa-otA,sem,cos,sob:cos/sem,kg,kgha:kg/c.ha,al,fca:al/kg,calim:al*pa,otros:ot,ld,okg,rdb,costo:al*pa+ot,venta:v,gan:v-al*pa-ot,galim:v-al*pa,
     fs:w[0].f,fc:L.f,dc:L.dc,nsem:w.length,pf:L.p,inc:(L.p-w[0].p)/(L.dc/7),orgm2:cos/(c.ha*1e4),pprom:v/kg,maxb:Math.max(...w.map(x=>x.org*x.p/1000/c.ha))};
 }
-let PAV=20.5;const PA=()=>PAV;
+let PAV=(()=>{try{const v=+localStorage.getItem('p27-pav');return v>0&&v<200?v:20.5;}catch(e){return 20.5;}})();const PA=()=>PAV;
 function sel(){return DATA.filter(siteOK).map(c=>calc(c,PA())).filter(c=>(fT==='all'||c.talla==fT)&&(fS==='all'||c.sis===fS));}
 function allC(){return DATA.filter(siteOK).map(c=>calc(c,PA()));}
 function byEsc(list){const m={};list.forEach(c=>{const o=m[c.esc]||(m[c.esc]={esc:c.esc,sis:c.sis,talla:c.talla,ha:0,_s:{},kg:0,al:0,calim:0,otros:0,costo:0,venta:0,gan:0,galim:0,sem:0,cos:0,n:0});['kg','al','calim','otros','costo','venta','gan','galim','sem','cos'].forEach(k=>o[k]+=c[k]);if(!o._s[c.site||'x']){o._s[c.site||'x']=1;o.ha+=c.ha;}o.n++;});
@@ -1250,7 +1257,7 @@ function pcNotes(){
   const ch=JSON.stringify(PRC)!==JSON.stringify(PDEF);
   $('pcInfo').textContent=(ch?'Hay valores cambiados (en amarillo). ':'')+'Valores iniciales: precio base 42 / 46 / 49 / 52 / 55 / 60 / 62 (moda de ventas 2026, junio–septiembre) + $1 por gramo; costo proyecto actual $66 / $68 / $73; costo meta calculado = alimento + larva + conceptos (nómina $3.50, diésel $2.50, gasolina $0.50, electricidad $1.80, mantenimiento $1.20, otros $1.39 por kg, semi y tec); alimento a $20.50.'+(ch?' Usa ↺ Restablecer para regresar.':'');
   if($('tblVsub'))$('tblVsub').textContent='Precio = precio base del rango + $'+fmt(PRC.gr,2)+' × peso (g). Bases: '+PRC.tiers.map((t,k)=>`${k===0?'menos de 14 g':t[0]+' g'} $${fmt(t[1],t[1]%1?1:0)}`).join(' · ')+'. Costo de cada evento: alimento que le asigna la corrida + larva por número de camarones + resto por biomasa-días (pasa el mouse sobre el costo para ver el desglose).';}
-$('pcReset').onclick=()=>{PRC=JSON.parse(JSON.stringify(PDEF));savePRC();PAV=PDEF.pref;const i=$('pAlim');i.value=PDEF.pref.toFixed(2);i.classList.remove('bad');i.title='';pcBuild();render();};
+$('pcReset').onclick=()=>{PRC=JSON.parse(JSON.stringify(PDEF));savePRC();PAV=PDEF.pref;try{localStorage.setItem('p27-pav',String(PAV));}catch(e){}if(window.FBP)window.FBP();const i=$('pAlim');i.value=PDEF.pref.toFixed(2);i.classList.remove('bad');i.title='';pcBuild();render();};
 
 
 // ===== carga de corridas desde Excel =====
@@ -1517,7 +1524,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.big');if(!b)ret
   else{$('mTool').style.display='none';$('mb').innerHTML=`<div class="tw" style="max-height:none;overflow:auto;height:100%">${$(b.dataset.t).innerHTML}</div>`;$('modal').classList.add('on','wide');}});
 const closeM=()=>{$('modal').classList.remove('wide');$('tt').style.opacity=0;$('modal').classList.remove('on');if(MCH){MCH.destroy();MCH=null;}};
 $('mc').onclick=closeM;$('modal').onclick=e=>{if(e.target.id==='modal')closeM();};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
-$('pAlim').oninput=()=>{const i=$('pAlim'),v=parseFloat(i.value),ok=v>0&&v<200;i.classList.toggle('bad',!ok);i.title=ok?'':'El precio del alimento debe ser mayor a $0';if(!ok)return;PAV=v;render();};
+$('pAlim').oninput=()=>{const i=$('pAlim'),v=parseFloat(i.value),ok=v>0&&v<200;i.classList.toggle('bad',!ok);i.title=ok?'':'El precio del alimento debe ser mayor a $0';if(!ok)return;PAV=v;try{localStorage.setItem('p27-pav',String(v));}catch(e){}render();if(window.FBP)window.FBP();};
+$('pAlim').value=PAV.toFixed(2);
 $('toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 // CSV
 $('csv').onclick=()=>{const L=sel();const H=['Escenario','Tipo ciclo','Sistema','Densidad org/m2','Fecha siembra','Fecha cosecha','Semanas','Dias cultivo','Organismos sembrados (larva)','Organismos cosechados','Peso g','Increm sem g','% sobrev','Org/m2','Biomasa kg','Biomasa kg/ha','Alimento kg','FCA','Costo alimento $','Costo total $','Costo total por kg $/kg','Venta total $','Precio de venta por kg $/kg','Utilidad $','Utilidad por kg $/kg','Utilidad por ha $/ha'];
@@ -1555,6 +1563,57 @@ document.documentElement.addEventListener('mouseleave',hide);window.addEventList
 new MutationObserver(()=>{if(cur&&!document.body.contains(cur))hide();}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.evbtn');if(!b)return;const r=b.dataset.r,tbl=b.closest('table'),on=!b.classList.contains('on');b.classList.toggle('on',on);b.textContent=on?'▾':'▸';tbl.querySelectorAll('tr.evrow[data-p="'+r+'"]').forEach(x=>x.style.display=on?'':'none');});
 })();
+</script>
+<div id="fbSt" class="fbst wait" title="Conectando con la base compartida…"><i></i><span>Conectando…</span></div>
+<script>
+function fbSt(k,t){const e=document.getElementById('fbSt');if(!e)return;e.className='fbst '+k;const M={ok:['En vivo','Conectado: los cambios de precios y costos se comparten al instante con todos los que tengan el link.'],off:['Sin conexión','Sin internet: tus cambios se guardan en este equipo y se suben al reconectar.'],err:['Solo local','No se pudo conectar a la base compartida; los cambios solo se guardan en este equipo.'],wait:['Conectando…','Conectando con la base compartida…']}[k]||[k,''];e.querySelector('span').textContent=t||M[0];e.title=M[1];}
+setTimeout(()=>{const e=document.getElementById('fbSt');if(e&&e.classList.contains('wait'))fbSt('err');},10000);
+function fbFlash(who){const e=document.getElementById('fbSt');if(!e)return;fbSt('ok','Actualizado'+(who?' por '+who:''));e.classList.add('flash');setTimeout(()=>{e.classList.remove('flash');fbSt('ok');},2200);}
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getDatabase,ref,onValue,update} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const cfg={apiKey:"AIzaSyAXsHDjxwnp21ZqNnwcTXIgwkb0LsEOTG0",authDomain:"cosechas-santa-fe.firebaseapp.com",databaseURL:"https://cosechas-santa-fe-default-rtdb.firebaseio.com",projectId:"cosechas-santa-fe",storageBucket:"cosechas-santa-fe.firebasestorage.app",messagingSenderId:"219648455867",appId:"1:219648455867:web:2994e68e5f9663d3d4a59e"};
+// Cada valor se guarda en su propia ruta (prc/ck/18, prc/oc/tec, pav...) para que dos personas editando a la vez no se borren entre sí.
+const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
+function flat(P,pav){const f={};Object.keys(P).forEach(k=>{const v=P[k];if(isObj(v))Object.keys(v).forEach(sk=>{f[k+'/'+sk]=JSON.stringify(v[sk]);});else f[k]=JSON.stringify(v);});f['~pav']=JSON.stringify(+pav);return f;}
+function fromSnap(v){const f={};if(!v)return f;const p=v.prc;if(p&&typeof p==='object')Object.keys(p).forEach(k=>{const x=p[k];if(isObj(x))Object.keys(x).forEach(sk=>{f[k+'/'+sk]=x[sk];});else f[k]=x;});if(v.pav!=null)f['~pav']=String(v.pav);return f;}
+function unflat(f){const P={};Object.keys(f).forEach(k=>{if(k==='~pav')return;let val;try{val=JSON.parse(f[k]);}catch(e){return;}const [a,b]=k.split('/');if(b!=null){if(!isObj(P[a]))P[a]={};P[a][b]=val;}else P[a]=val;});return P;}
+function keepFocus(fn){const a=document.activeElement;let key=null,val,ss,se;
+  if(a&&a.tagName==='INPUT'){key=a.id?'#'+a.id:['k','t','sx','i'].filter(x=>a.dataset[x]!=null).map(x=>`[data-${x}="${a.dataset[x]}"]`).join('');val=a.value;try{ss=a.selectionStart;se=a.selectionEnd;}catch(e){}}
+  fn();
+  if(key&&key!=='#'){const root=a.closest('#cpDona')?'#cpDona ':a.closest('#precios')?'#precios ':'';const n=document.querySelector(root+'input'+key)||document.querySelector(key);
+    if(n&&n!==document.activeElement){if(document.activeElement!==n){n.value=val;n.focus({preventScroll:true});try{n.setSelectionRange(ss,se);}catch(e){}}}}}
+try{
+  const app=initializeApp(cfg,'p27'),db=getDatabase(app),R=ref(db,'proyecto2027State');
+  let synced=null,tmr=null;const pend={};
+  const push=()=>{if(!synced)return;const cur=flat(PRC,PAV),upd={};
+    Object.keys(cur).forEach(k=>{if(cur[k]!==synced[k])upd[k==='~pav'?'pav':'prc/'+k]=cur[k];});
+    Object.keys(synced).forEach(k=>{if(!(k in cur)&&k!=='~pav')upd['prc/'+k]=null;});
+    if(!Object.keys(upd).length)return;
+    upd.ts=Date.now();const now=Date.now();Object.keys(cur).forEach(k=>{if(cur[k]!==synced[k])pend[k]={v:cur[k],t:now};});Object.assign(synced,cur);
+    update(R,upd).catch(()=>fbSt('err'));};
+  window.FBP=()=>{try{localStorage.setItem('p27-pav',String(PAV));}catch(e){};clearTimeout(tmr);tmr=setTimeout(push,300);};
+  onValue(ref(db,'.info/connected'),x=>{fbSt(x.val()?'ok':'off');});
+  onValue(R,snap=>{const v=snap.val();
+    if(v&&typeof v.prc==='string'){let m=null;try{m=migPRC(JSON.parse(v.prc));}catch(e){}if(m){PRC=m;if(+v.pav>0)PAV=+v.pav;try{localStorage.setItem('p27-precios',JSON.stringify(PRC));localStorage.setItem('p27-pav',String(PAV));}catch(e){}const i=document.getElementById('pAlim');if(i)i.value=PAV.toFixed(2);keepFocus(()=>{try{pcBuild();render();}catch(e){}});}synced={};update(R,{prc:null,by:null}).then(()=>push()).catch(()=>fbSt('err'));return;}
+    if(!v||!v.prc||typeof v.prc!=='object'){const first=!synced;synced={};if(first||!v){push();}return;}
+    const remote=fromSnap(v),cur=flat(PRC,PAV),firstLoad=!synced,dirty={};
+    if(synced)Object.keys(cur).forEach(k=>{if(cur[k]!==synced[k])dirty[k]=1;});
+    const merged=Object.assign({},remote),now=Date.now();Object.keys(pend).forEach(k=>{if(remote[k]===pend[k].v||now-pend[k].t>8000)delete pend[k];else merged[k]=pend[k].v;});Object.keys(dirty).forEach(k=>{merged[k]=cur[k];});
+    synced=Object.assign({},remote);Object.keys(pend).forEach(k=>{synced[k]=pend[k].v;});
+    let m=null;try{m=migPRC(unflat(merged));}catch(e){}
+    if(!m)return;
+    const pav=+(merged['~pav']||PAV);
+    const changed=JSON.stringify(flat(m,pav))!==JSON.stringify(cur);
+    if(Object.keys(dirty).length)clearTimeout(tmr),tmr=setTimeout(push,300);
+    if(!changed)return;
+    PRC=m;try{localStorage.setItem('p27-precios',JSON.stringify(PRC));localStorage.setItem('p27-pav',String(pav));}catch(e){}
+    if(pav>0){PAV=pav;const i=document.getElementById('pAlim');if(i&&document.activeElement!==i){i.value=PAV.toFixed(2);i.classList.remove('bad');}}
+    keepFocus(()=>{try{pcBuild();render();}catch(e){console.error(e);}});
+    if(!firstLoad)fbFlash();
+  },()=>fbSt('err'));
+}catch(e){console.error(e);fbSt('err');}
 </script>
 </body>
 </html>
