@@ -624,6 +624,7 @@ function useSite(){if(SITE==='all'){const a=PRJ==='sd'?DATA_SD:PRJ==='sm'?DATA_S
   if(SITE==='sf'&&PRJ==='sm'){DATA0=DATA_SM;DATA=DATA_SM;SRC0={name:'SD-600 · 1er ciclo 18 g + 2do ciclo 25 g · siembra directa 0.3 g · 600 ha semi (incluida)',fecha:'18-dic-2026'};SRC=SRC0;DATA.forEach(c=>c.site='sf');return;}
   if(SITE==='sf'&&PRJ==='sd'){DATA0=DATA_SD;DATA=DATA_SD;SRC0={name:'SD-600 · Siembra directa 0.3 g · 600 ha semi (incluida)',fecha:'15-dic-2026'};SRC=SRC0;DATA.forEach(c=>c.site='sf');return;}
   DATA0=DATA0S[SITE];SRC0=SRC0S[SITE];const x=LOADED[SITE];DATA=x?x.data:DATA0;SRC=x?{name:x.name,fecha:x.fecha,warn:x.warn}:SRC0;DATA.forEach(c=>c.site=SITE);}
+if(PRJ==='sm'&&SITE==='all'){SITE='sf';try{localStorage.setItem('p27-site','sf');}catch(e){}}
 useSite();
 const SITEN={sf:'Santa Fe',ow:'Owen 1 + Owen 2',all:'Santa Fe + Owen'};
 const HAL=s=>SDA()?(SITE==='all'?(s==='semi'?(owSis()==='semi'?'800 ha semi (SF 600 + Owen 200)':'600 ha semi (SF)'):(owSis()==='tec'?'200 ha tec (Owen)':'sin tec')):(s==='semi'?'600 ha semi':'sin tec')):SITE==='all'?(s==='semi'?(owSis()==='semi'?'700 ha semi (SF 500 + Owen 200)':'500 ha semi (SF)'):(owSis()==='tec'?'300 ha tec (SF 100 + Owen 200)':'100 ha tec (SF)')):SITE==='ow'?(s==='semi'?'200 ha semi':'200 ha tec'):(s==='semi'?'500 ha semi':'100 ha tec');
@@ -712,6 +713,7 @@ function byEsc(list){const m={};list.forEach(c=>{const o=m[c.esc]||(m[c.esc]={es
   return Object.values(m).map(o=>({...o,fca:o.al/o.kg,ganha:o.gan/o.ha,kgha:o.kg/o.ha,sob:o.cos/o.sem}));}
 
 function chips(){
+  if(PRJ==='sm'&&SITE==='all'){SITE='sf';try{localStorage.setItem('p27-site','sf');}catch(e){}useSite();if(typeof srcShow==='function')srcShow();}
   if(SITE==='ow'&&fS==='all')fS='semi';
   if(SMA())fT='all';if(SDA()){if(fT==='18')fT='all';if(SITE==='sf'&&fS!=='all')fS='all';}
   $('prjBox').style.display=SITE==='ow'?'none':'';
@@ -725,7 +727,7 @@ function chips(){
   $('fEsc').querySelectorAll('button').forEach(b=>b.onclick=()=>{SCEN=b.dataset.k;try{localStorage.setItem('p27-scen',SCEN);}catch(e){}render();});
   escInfo();
   if($('cmpTit'))$('cmpTit').textContent=SMA()?'SD-600 · 1er ciclo 18 g + 2do ciclo 25 g':SDA()?'Comparativo 25 g · 20 g · SD-600':'Comparativo 18 g · 25 g · 20 g';
-  $('fSite').innerHTML=[['all','Todos · 800 ha'],['sf','Santa Fe · 600 ha'],['ow','Owen 1 + 2 · 200 ha']].map(([k,t])=>`<button class="${SITE==k?'on':''}" data-k="${k}">${t}</button>`).join('');
+  $('fSite').innerHTML=[['all','Todos · 800 ha'],['sf','Santa Fe · 600 ha'],['ow','Owen 1 + 2 · 200 ha']].filter(x=>!(PRJ==='sm'&&x[0]==='all')).map(([k,t])=>`<button class="${SITE==k?'on':''}" data-k="${k}">${t}</button>`).join('');
   $('fSite').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(SITE===b.dataset.k)return;SITE=b.dataset.k;try{localStorage.setItem('p27-site',SITE);}catch(e){}useSite();if(SITE!=='ow')fS='all';WAP='all';if(typeof wiSetPre==='function'){wiSetPre({});document.querySelectorAll('#wiPre button').forEach(x=>x.classList.toggle('on',x.dataset.k==='act'));}$('srcInfo').innerHTML='';render();});
   $('heroP').textContent=SMA()?(SITE==='all'?'Escenarios de producción, alimento, ventas y costos · Santa Fe SD-600 18 g → 25 g (600 ha semi, siembra directa 0.300 g) + Owen 1 + 2 a 25 g (200 ha, semi o tec) · siembra 01-mar-2027':'Escenarios de producción, alimento, ventas y costos · Santa Fe · SD-600: 600 ha semitecnificado · siembra directa 0.300 g · 1er ciclo a 18 g (01-mar → 07-jun) + 2do ciclo a 25 g (10-jun → 21-oct)'):SDA()?(SITE==='all'?'Escenarios de producción, alimento, ventas y costos · Santa Fe SD-600 (600 ha semi, siembra directa 0.300 g sin precría) + Owen 1 + 2 (200 ha, semi o tec) · siembra 01-mar-2027':'Escenarios de producción, alimento, ventas y costos · Santa Fe · SD-600: 600 ha semitecnificado · siembra directa 0.300 g sin precría (2 ciclos) · solo 20 g y 25 g · siembra 01-mar-2027'):SITE==='all'?'Escenarios de producción, alimento, ventas y costos · Santa Fe (500 ha semi + 100 ha tec) + Owen 1 + 2 (200 ha, semi o tec) · siembra 01-mar-2027':SITE==='ow'?'Escenarios de producción, alimento, ventas y costos · Owen 1 + Owen 2 (100 ha c/u) · semi (E1 y E3) o tecnificado (E2) · siembra directa 0.010 g · 01-mar-2027':'Escenarios de producción, alimento, ventas y costos · Santa Fe · 500 ha semitecnificado + 100 ha tecnificado · siembra 01-mar-2027';
   const ap=SDA()&&SITE==='sf'?['600 ha semi','Solo 600 ha semi','(sin tec)']:SITE!=='sf'?['Semi y tec','Solo semi','Solo tec']:['500 ha y 100 ha','Solo 500 ha semi','Solo 100 ha tec'];$('wiAp').querySelectorAll('button').forEach((b,i)=>b.textContent=ap[i]);
@@ -1473,7 +1475,7 @@ function concepts(L){
   const tot=k=>M.reduce((a,m)=>a+A.R[k][m],0),T=CPS.reduce((a,[k])=>a+tot(k),0),mt=m=>CPS.reduce((a,[k])=>a+A.R[k][m],0);
   const TA=B?CPS.reduce((a,[k])=>a+M.reduce((x,m)=>x+B.R[k][m],0),0):0;
   CPD={A,B,M,T};
-  $('cpSite').innerHTML=[['all','Todos'],['sf','Santa Fe'],['ow','Owen 1 + 2']].map(([k,t])=>`<button class="${SITE===k?'on':''}" data-k="${k}">${t}</button>`).join('');
+  $('cpSite').innerHTML=[['all','Todos'],['sf','Santa Fe'],['ow','Owen 1 + 2']].filter(x=>!(PRJ==='sm'&&x[0]==='all')).map(([k,t])=>`<button class="${SITE===k?'on':''}" data-k="${k}">${t}</button>`).join('');
   $('cpSite').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=document.querySelector(`#fSite button[data-k="${b.dataset.k}"]`);if(t)t.click();});
   $('cpTal').innerHTML=(SMA()?[['all','18 g → 25 g']]:[['all','Todas'],['25','25 g'],['20','20 g'],['18','18 g']].filter(x=>!(SDA()&&x[0]==='18'))).map(([k,t])=>`<button class="${fT==k?'on':''}" data-k="${k}">${t}</button>`).join('');
   $('cpTal').querySelectorAll('button').forEach(b=>b.onclick=()=>{fT=b.dataset.k;render();});
